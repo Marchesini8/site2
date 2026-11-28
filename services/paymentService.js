@@ -2,6 +2,7 @@ const axios = require('axios');
 
 const DEFAULT_DONATION_AMOUNT = Number(process.env.DONATION_AMOUNT || 20);
 const DONATION_ITEM_TITLE = 'Doacao para o tratamento do Lucas';
+let cachedOfferProduct = null;
 
 function assertPaymentConfig() {
   if (!process.env.PAYMENT_API_URL || !process.env.PAYMENT_API_KEY) {
@@ -15,12 +16,46 @@ function assertPaymentConfig() {
     error.statusCode = 500;
     throw error;
   }
+}
 
-  if (!process.env.IRONPAY_PRODUCT_HASH) {
-    const error = new Error('IRONPAY_PRODUCT_HASH nao configurado no .env');
+async function resolveProductHashForOffer(offerHash) {
+  const cacheIsFresh = cachedOfferProduct
+    && cachedOfferProduct.offerHash === offerHash
+    && cachedOfferProduct.expiresAt > Date.now();
+  if (cacheIsFresh) return cachedOfferProduct.productHash;
+
+  const response = await axios.get(`${process.env.PAYMENT_API_URL.replace(/\/+$/, '')}/products`, {
+    params: { api_token: process.env.PAYMENT_API_KEY },
+    headers: { Accept: 'application/json' },
+    timeout: 15000,
+    proxy: false,
+  });
+  const products = Array.isArray(response.data)
+    ? response.data
+    : Array.isArray(response.data?.data)
+      ? response.data.data
+      : Array.isArray(response.data?.products)
+        ? response.data.products
+        : [];
+  const matchingProduct = products.find((product) =>
+    Number(product.status) === 1
+    && product.hash
+    && Array.isArray(product.offers)
+    && product.offers.some((offer) => offer.hash === offerHash)
+  );
+
+  if (!matchingProduct) {
+    const error = new Error('A oferta PIX configurada nao esta vinculada a um produto ativo na IronPay.');
     error.statusCode = 500;
     throw error;
   }
+
+  cachedOfferProduct = {
+    offerHash,
+    productHash: matchingProduct.hash,
+    expiresAt: Date.now() + 5 * 60 * 1000,
+  };
+  return matchingProduct.hash;
 }
 
 function normalizeTracking(tracking = {}) {
@@ -85,7 +120,6 @@ async function createIronPayPixPayment({
   const totalInCents = Math.round(normalizedAmount * 100);
   const pixEndpoint = process.env.PAYMENT_PIX_ENDPOINT || '/payments';
   const offerHash = process.env.IRONPAY_OFFER_HASH;
-  const productHash = process.env.IRONPAY_PRODUCT_HASH;
   const postbackUrl = process.env.IRONPAY_POSTBACK_URL;
   const expireInDays = Number(process.env.IRONPAY_EXPIRE_IN_DAYS || 1);
   const cart = [{
@@ -99,6 +133,7 @@ async function createIronPayPixPayment({
   }];
 
   assertPaymentConfig();
+  const productHash = await resolveProductHashForOffer(offerHash);
 
   try {
     const response = await axios.post(
