@@ -9,8 +9,12 @@ const BASE_RAISED = Number.isFinite(configuredBaseRaised)
   ? Math.max(MINIMUM_BASE_RAISED, configuredBaseRaised)
   : MINIMUM_BASE_RAISED;
 const configuredBaseDonors = Number(process.env.CAMPAIGN_BASE_DONOR_COUNT || 0);
-const BASE_DONOR_COUNT = Number.isFinite(configuredBaseDonors) ? Math.max(0, configuredBaseDonors) : 0;
+const MINIMUM_BASE_DONOR_COUNT = 765;
+const BASE_DONOR_COUNT = Number.isFinite(configuredBaseDonors)
+  ? Math.max(MINIMUM_BASE_DONOR_COUNT, configuredBaseDonors)
+  : MINIMUM_BASE_DONOR_COUNT;
 const MINIMUM_REPORTED_RAISED = 12560;
+const MINIMUM_REPORTED_DONORS = 768;
 const dataDir = path.join(__dirname, '..', 'data');
 const dataFile = path.join(dataDir, 'donations.json');
 
@@ -52,7 +56,7 @@ function getStats() {
     raised,
     goal: GOAL_AMOUNT,
     percentage: Math.min(100, Math.round((raised / GOAL_AMOUNT) * 100)),
-    donationCount: BASE_DONOR_COUNT + paidDonations.length,
+    donationCount: Math.max(MINIMUM_REPORTED_DONORS, BASE_DONOR_COUNT + paidDonations.length),
   };
 }
 
