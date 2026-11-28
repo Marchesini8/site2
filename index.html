@@ -1,1341 +1,155 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Instituição Leão de Judá - Doações</title>
-    <link rel="icon" type="image/png" href="assets/favicon.png">
-    <link rel="apple-touch-icon" href="assets/favicon.png">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <style>
-        @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
-
-        :root {
-            --blue: #003f92;
-            --blue-dark: #002f70;
-            --blue-soft: #eef5ff;
-            --orange: #ff9f00;
-            --ink: #0b1b33;
-            --muted: #63708a;
-            --line: #d8e3f3;
-            --soft: #f4f7fb;
-            --green: #0f9f55;
-            --red: #e03131;
-        }
-
-        * { box-sizing: border-box; }
-
-        html { scroll-behavior: smooth; }
-
-        body {
-            margin: 0;
-            font-family: "Inter", Arial, sans-serif;
-            color: var(--ink);
-            background: #fff;
-            overflow-x: hidden;
-        }
-
-        .page-shell {
-            width: 100%;
-            max-width: 1140px;
-            margin: 0 auto;
-            background: #fff;
-            box-shadow: 0 0 0 1px rgba(15, 35, 70, 0.04);
-        }
-
-        .content {
-            width: calc(100% - 32px);
-            max-width: 720px;
-            margin: 0 auto;
-        }
-
-        .wide-content {
-            width: calc(100% - 32px);
-            max-width: 940px;
-            margin: 0 auto;
-        }
-
-        .logo-mark {
-            display: block;
-            width: min(170px, 44vw);
-            height: auto;
-            object-fit: contain;
-        }
-
-        .btn-primary {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            min-height: 44px;
-            border-radius: 8px;
-            background: var(--blue);
-            padding: 0 22px;
-            color: #fff;
-            font-size: 12px;
-            font-weight: 900;
-            text-transform: uppercase;
-            box-shadow: 0 12px 24px rgba(0, 63, 146, 0.22);
-            transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease;
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-1px);
-            background: var(--blue-dark);
-            box-shadow: 0 16px 28px rgba(0, 63, 146, 0.28);
-        }
-
-        .donation-cta {
-            position: relative;
-            overflow: hidden;
-            min-height: 52px;
-            padding: 0 34px;
-            background: linear-gradient(135deg, #ffb11a 0%, #ff9900 52%, #f28300 100%);
-            font-size: 13px;
-            box-shadow: 0 16px 28px rgba(255, 153, 0, 0.32), 0 0 0 1px rgba(255, 255, 255, 0.26) inset;
-            animation: cta-pulse 1.7s ease-in-out infinite;
-            transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
-        }
-
-        .donation-cta::after {
-            content: "";
-            position: absolute;
-            inset: -35% auto -35% -55%;
-            width: 46%;
-            transform: rotate(18deg);
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.72), transparent);
-            animation: cta-shine 2.1s ease-in-out infinite;
-            pointer-events: none;
-        }
-
-        .donation-cta > * {
-            position: relative;
-            z-index: 1;
-        }
-
-        .donation-cta:hover {
-            transform: translateY(-2px) scale(1.015);
-            filter: saturate(1.08);
-            background: linear-gradient(135deg, #ffbc31 0%, #ffa000 52%, #ef7f00 100%);
-            box-shadow: 0 20px 34px rgba(255, 153, 0, 0.42), 0 0 0 1px rgba(255, 255, 255, 0.3) inset;
-        }
-
-        @keyframes cta-shine {
-            0% { left: -55%; }
-            48%, 100% { left: 130%; }
-        }
-
-        @keyframes cta-pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.025); }
-        }
-
-        .hero-card {
-            border: 2px solid var(--blue);
-            border-radius: 16px;
-            padding: 36px;
-            text-align: center;
-            box-shadow: 0 22px 50px rgba(31, 52, 92, 0.08);
-        }
-
-        .hero-media {
-            position: relative;
-            overflow: hidden;
-            border-radius: 14px;
-            aspect-ratio: 16 / 9;
-            background: var(--soft);
-        }
-
-        .hero-media video,
-        .hero-media iframe,
-        .hero-media img {
-            width: 100%;
-            height: 100%;
-            border: 0;
-            object-fit: cover;
-            display: block;
-        }
-
-        .avatar-stack {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex: 0 0 auto;
-        }
-
-        .avatar {
-            display: grid;
-            width: 32px;
-            height: 32px;
-            place-items: center;
-            margin-left: -7px;
-            border: 2px solid #fff;
-            border-radius: 999px;
-            background: var(--blue);
-            color: #fff;
-            font-size: 12px;
-            font-weight: 900;
-        }
-
-        .avatar:first-child { margin-left: 0; }
-        .avatar.alt { background: var(--orange); }
-
-        .progress-card {
-            border-radius: 14px;
-            background: var(--soft);
-            padding: 22px;
-        }
-
-        .progress-bar {
-            height: 12px;
-            overflow: hidden;
-            border-radius: 999px;
-            background: #cbdcf4;
-        }
-
-        .progress-fill {
-            position: relative;
-            width: 0%;
-            height: 100%;
-            overflow: hidden;
-            border-radius: inherit;
-            background: linear-gradient(90deg, var(--blue-dark), var(--blue), #1f7ae0);
-            transition: width 450ms ease;
-        }
-
-        .progress-fill::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            width: 46%;
-            border-radius: inherit;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
-            animation: progress-shine 1.8s ease-in-out infinite;
-        }
-
-        @keyframes progress-shine {
-            0% { transform: translateX(-120%); }
-            100% { transform: translateX(240%); }
-        }
-
-        .campaign-stats {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-        }
-
-        .campaign-stat {
-            min-width: 0;
-        }
-
-        .campaign-stat-value {
-            line-height: 1.05;
-            white-space: nowrap;
-        }
-
-        .verified-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            border-radius: 999px;
-            background: var(--blue);
-            padding: 8px 12px;
-            color: #fff;
-            font-size: 12px;
-            font-weight: 900;
-        }
-
-        .trust-line {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            color: var(--blue);
-            font-size: 12px;
-            font-weight: 900;
-        }
-
-        .verified-icon {
-            width: 18px;
-            height: 18px;
-            object-fit: contain;
-            flex: 0 0 auto;
-        }
-
-        .needs-section,
-        .faq-section {
-            background: var(--soft);
-        }
-
-        .psalm-card {
-            border: 1px solid #c8d9f2;
-            border-radius: 12px;
-            background: #fff;
-            padding: 14px 16px;
-            color: var(--blue);
-            text-align: center;
-            box-shadow: 0 12px 24px rgba(0, 63, 146, 0.08);
-        }
-
-        .psalm-card strong {
-            display: block;
-            color: var(--orange);
-            font-size: 12px;
-            font-weight: 900;
-            text-transform: uppercase;
-        }
-
-        .psalm-card p {
-            margin-top: 6px;
-            font-size: 13px;
-            font-weight: 800;
-            line-height: 1.55;
-        }
-
-        .accounts-details {
-            max-width: 860px;
-            margin: 40px auto 0;
-            border: 1px solid #bfd0e8;
-            border-radius: 14px;
-            background: #fff;
-            box-shadow: 0 14px 32px rgba(15, 35, 70, 0.08);
-            overflow: hidden;
-        }
-
-        .accounts-details summary {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            min-height: 68px;
-            padding: 18px 22px;
-            color: var(--blue);
-            cursor: pointer;
-            font-size: 18px;
-            font-weight: 900;
-            list-style: none;
-        }
-
-        .accounts-details summary::-webkit-details-marker {
-            display: none;
-        }
-
-        .accounts-details summary i {
-            transition: transform 180ms ease;
-        }
-
-        .accounts-details[open] summary i {
-            transform: rotate(180deg);
-        }
-
-        .accounts-grid {
-            display: grid;
-            gap: 4px;
-            padding: 0 14px 14px;
-        }
-
-        .need-card {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-            min-height: 84px;
-            border: 1px solid #bfd0e8;
-            border-radius: 14px;
-            background: #fff;
-            padding: 18px 22px;
-            font-size: 20px;
-            font-weight: 900;
-        }
-
-        .need-card strong {
-            color: var(--orange);
-            white-space: nowrap;
-        }
-
-        .total-card {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 18px;
-            border-radius: 14px;
-            background: var(--blue);
-            padding: 24px 26px;
-            color: #fff;
-            font-size: 16px;
-            font-weight: 900;
-        }
-
-        .total-card strong {
-            color: var(--orange);
-            font-size: 22px;
-        }
-
-        .mission-box {
-            background: linear-gradient(90deg, #fff8ea, #ffe5a9);
-            padding: 56px 24px;
-            text-align: center;
-        }
-
-        .alert-box {
-            margin: 24px auto 0;
-            max-width: 560px;
-            border: 1px solid #ff8383;
-            border-radius: 10px;
-            background: rgba(255, 255, 255, 0.72);
-            padding: 18px 22px;
-            color: #d51b1b;
-            text-align: left;
-            line-height: 1.7;
-        }
-
-        .area-card {
-            overflow: hidden;
-            border-radius: 8px;
-            background: #fff;
-            box-shadow: 0 14px 28px rgba(15, 35, 70, 0.12);
-        }
-
-        .area-card img {
-            width: 100%;
-            height: 138px;
-            object-fit: cover;
-        }
-
-        .use-card {
-            border-radius: 10px;
-            background: var(--soft);
-            padding: 18px 14px;
-            text-align: center;
-        }
-
-        .comparison-card {
-            border-radius: 10px;
-            padding: 22px;
-            line-height: 1.7;
-        }
-
-        .comparison-card li {
-            display: flex;
-            gap: 10px;
-            border-top: 1px solid rgba(0, 0, 0, 0.08);
-            padding: 13px 0;
-        }
-
-        .comparison-card li:first-child { border-top: 0; }
-
-        .faq-item {
-            border: 1px solid var(--line);
-            border-radius: 10px;
-            background: #fff;
-        }
-
-        .faq-item summary {
-            display: flex;
-            min-height: 58px;
-            cursor: pointer;
-            list-style: none;
-            align-items: center;
-            justify-content: space-between;
-            gap: 18px;
-            padding: 0 18px;
-            color: var(--blue);
-            font-size: 13px;
-            font-weight: 900;
-        }
-
-        .faq-item summary::-webkit-details-marker { display: none; }
-
-        .faq-item p {
-            border-top: 1px solid var(--line);
-            padding: 16px 18px 18px;
-            color: var(--muted);
-            font-size: 14px;
-            line-height: 1.7;
-        }
-
-        .map-card {
-            overflow: hidden;
-            border-radius: 10px;
-            background: #fff;
-            box-shadow: 0 20px 42px rgba(15, 35, 70, 0.13);
-        }
-
-        .map-card iframe {
-            display: block;
-            width: 100%;
-            height: 260px;
-            border: 0;
-        }
-
-        .footer {
-            background: var(--blue);
-            color: #dce9ff;
-        }
-
-        .hidden { display: none !important; }
-        .block { display: block; }
-        .inline-flex { display: inline-flex; }
-        .flex { display: flex; }
-        .grid { display: grid; }
-        .items-center { align-items: center; }
-        .items-start { align-items: flex-start; }
-        .justify-center { justify-content: center; }
-        .justify-between { justify-content: space-between; }
-        .flex-wrap { flex-wrap: wrap; }
-        .flex-1 { flex: 1 1 0%; }
-        .min-w-0 { min-width: 0; }
-        .mx-auto { margin-left: auto; margin-right: auto; }
-        .mt-1 { margin-top: 4px; }
-        .mt-2 { margin-top: 8px; }
-        .mt-3 { margin-top: 12px; }
-        .mt-4 { margin-top: 16px; }
-        .mt-5 { margin-top: 20px; }
-        .mt-6 { margin-top: 24px; }
-        .mt-7 { margin-top: 28px; }
-        .mt-8 { margin-top: 32px; }
-        .mt-10 { margin-top: 40px; }
-        .mt-12 { margin-top: 48px; }
-        .mb-3 { margin-bottom: 12px; }
-        .gap-1 { gap: 4px; }
-        .gap-2 { gap: 8px; }
-        .gap-3 { gap: 12px; }
-        .gap-4 { gap: 16px; }
-        .gap-5 { gap: 20px; }
-        .space-y-4 > * + * { margin-top: 16px; }
-        .space-y-5 > * + * { margin-top: 20px; }
-        .w-full { width: 100%; }
-        .h-2 { height: 8px; }
-        .w-2 { width: 8px; }
-        .h-4 { height: 16px; }
-        .w-4 { width: 16px; }
-        .h-5 { height: 20px; }
-        .w-5 { width: 20px; }
-        .h-52 { height: 208px; }
-        .w-52 { width: 208px; }
-        .h-\[260px\] { height: 260px; }
-        .min-h-\[72px\] { min-height: 72px; }
-        .min-h-\[100dvh\] { min-height: 100dvh; }
-        .max-w-\[320px\] { max-width: 320px; }
-        .max-w-\[520px\] { max-width: 520px; }
-        .max-w-\[560px\] { max-width: 560px; }
-        .max-w-\[620px\] { max-width: 620px; }
-        .max-w-\[860px\] { max-width: 860px; }
-        .rounded-full { border-radius: 999px; }
-        .rounded-md { border-radius: 8px; }
-        .rounded-2xl { border-radius: 16px; }
-        .border { border-width: 1px; border-style: solid; }
-        .border-b { border-bottom: 1px solid; }
-        .border-t { border-top: 1px solid; }
-        .border-gray-100 { border-color: #f3f4f6; }
-        .border-gray-200 { border-color: #e5e7eb; }
-        .border-red-200 { border-color: #fecaca; }
-        .border-green-200 { border-color: #bbf7d0; }
-        .bg-white { background: #fff; }
-        .bg-black\/40 { background: rgba(0, 0, 0, 0.4); }
-        .bg-red-50 { background: #fef2f2; }
-        .bg-green-50 { background: #f0fdf4; }
-        .bg-gray-50 { background: #f9fafb; }
-        .bg-gray-900 { background: #111827; }
-        .bg-\[var\(--blue\)\] { background: var(--blue); }
-        .bg-\[var\(--soft\)\] { background: var(--soft); }
-        .text-center { text-align: center; }
-        .text-left { text-align: left; }
-        .text-white { color: #fff; }
-        .text-gray-400 { color: #9ca3af; }
-        .text-gray-500 { color: #6b7280; }
-        .text-gray-600 { color: #4b5563; }
-        .text-gray-700 { color: #374151; }
-        .text-red-700 { color: #b91c1c; }
-        .text-green-800 { color: #166534; }
-        .text-\[var\(--blue\)\] { color: var(--blue); }
-        .text-\[var\(--orange\)\] { color: var(--orange); }
-        .text-\[var\(--muted\)\] { color: var(--muted); }
-        .text-\[var\(--green\)\] { color: var(--green); }
-        .text-\[10px\] { font-size: 10px; }
-        .text-\[11px\] { font-size: 11px; }
-        .text-xs { font-size: 12px; }
-        .text-sm { font-size: 14px; }
-        .text-base { font-size: 16px; }
-        .text-lg { font-size: 18px; }
-        .text-xl { font-size: 20px; }
-        .text-2xl { font-size: 24px; }
-        .text-3xl { font-size: 30px; }
-        .font-bold { font-weight: 700; }
-        .font-black { font-weight: 900; }
-        .uppercase { text-transform: uppercase; }
-        .leading-6 { line-height: 1.5rem; }
-        .leading-7 { line-height: 1.75rem; }
-        .leading-8 { line-height: 2rem; }
-        .leading-tight { line-height: 1.15; }
-        .tracking-\[0\.18em\] { letter-spacing: 0.18em; }
-        .p-2 { padding: 8px; }
-        .p-3 { padding: 12px; }
-        .p-4 { padding: 16px; }
-        .px-1 { padding-left: 4px; padding-right: 4px; }
-        .px-3 { padding-left: 12px; padding-right: 12px; }
-        .px-4 { padding-left: 16px; padding-right: 16px; }
-        .px-5 { padding-left: 20px; padding-right: 20px; }
-        .px-6 { padding-left: 24px; padding-right: 24px; }
-        .py-3 { padding-top: 12px; padding-bottom: 12px; }
-        .py-4 { padding-top: 16px; padding-bottom: 16px; }
-        .py-6 { padding-top: 24px; padding-bottom: 24px; }
-        .py-7 { padding-top: 28px; padding-bottom: 28px; }
-        .py-10 { padding-top: 40px; padding-bottom: 40px; }
-        .py-14 { padding-top: 56px; padding-bottom: 56px; }
-        .pb-8 { padding-bottom: 32px; }
-        .pt-8 { padding-top: 32px; }
-        .fixed { position: fixed; }
-        .relative { position: relative; }
-        .absolute { position: absolute; }
-        .inset-0 { inset: 0; }
-        .right-3 { right: 12px; }
-        .top-3 { top: 12px; }
-        .z-50 { z-index: 50; }
-        .overflow-hidden { overflow: hidden; }
-        .overflow-y-auto { overflow-y: auto; }
-        .overscroll-contain { overscroll-behavior: contain; }
-        .object-cover { object-fit: cover; }
-        .object-contain { object-fit: contain; }
-        .resize-y { resize: vertical; }
-        .shadow-2xl { box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25); }
-        .transition { transition: 160ms ease; }
-        .hover\:bg-\[var\(--blue-dark\)\]:hover { background: var(--blue-dark); }
-        .hover\:bg-gray-100:hover { background: #f3f4f6; }
-        .disabled\:cursor-not-allowed:disabled { cursor: not-allowed; }
-        .disabled\:opacity-70:disabled { opacity: 0.7; }
-        .col-span-2 { grid-column: span 2 / span 2; }
-        .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-
-        .modal-shell {
-            transform: translateX(20px);
-            opacity: 0;
-            transition: 220ms ease;
-        }
-
-        .modal-active .modal-shell {
-            transform: translateX(0);
-            opacity: 1;
-        }
-
-        .field {
-            width: 100%;
-            border: 1px solid #d9dde4;
-            border-radius: 8px;
-            background: #fff;
-            padding: 13px 14px;
-            outline: 0;
-            font-size: 16px;
-        }
-
-        .field:focus {
-            border-color: var(--blue);
-            box-shadow: 0 0 0 4px rgba(0, 63, 146, 0.12);
-        }
-
-        .money-field {
-            position: relative;
-            margin-top: 8px;
-        }
-
-        .money-field .field {
-            margin-top: 0;
-            padding-left: 44px;
-        }
-
-        .money-prefix {
-            position: absolute;
-            left: 14px;
-            top: 50%;
-            color: var(--ink);
-            font-weight: 900;
-            transform: translateY(-50%);
-            pointer-events: none;
-        }
-
-        .amount-btn {
-            border: 1px solid #d9dde4;
-            border-radius: 8px;
-            background: #f8f9fb;
-            padding: 13px 8px;
-            font-size: 13px;
-            font-weight: 900;
-            transition: 150ms ease;
-        }
-
-        .amount-btn.active,
-        .amount-btn:hover {
-            border-color: var(--blue);
-            background: var(--blue);
-            color: #fff;
-        }
-
-        .donation-panel {
-            width: min(100%, 420px);
-            height: 100dvh;
-            max-height: 100dvh;
-            overflow-y: auto;
-            overscroll-behavior: contain;
-            -webkit-overflow-scrolling: touch;
-            background: #fff;
-        }
-
-        @media (max-width: 760px) {
-            .page-shell { box-shadow: none; }
-            .logo-mark { width: min(138px, 46vw); }
-            .hero-card { padding: 24px 18px; border-radius: 12px; }
-            .progress-card { padding: 18px 12px; }
-            .campaign-stats {
-                grid-template-columns: repeat(3, minmax(0, 1fr));
-                gap: 8px;
-            }
-            .campaign-stat-value { font-size: clamp(16px, 4.7vw, 21px); }
-            .need-card { align-items: flex-start; flex-direction: column; font-size: 18px; }
-            .total-card { align-items: flex-start; flex-direction: column; }
-            .mission-box { padding: 42px 18px; }
-            .hero-card .avatar-stack + p { flex-basis: 100%; }
-            .grid-cols-2,
-            .grid-cols-3 { grid-template-columns: 1fr; }
-            .donation-panel {
-                width: 100%;
-                height: 100dvh;
-                max-height: 100dvh;
-                padding-bottom: max(2rem, env(safe-area-inset-bottom));
-            }
-        }
-
-        @media (min-width: 640px) {
-            .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-        }
-
-        @media (min-width: 768px) {
-            .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .md\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-            .md\:grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-            .md\:col-span-1 { grid-column: span 1 / span 1; }
-            .md\:text-2xl { font-size: 24px; }
-            .md\:text-3xl { font-size: 30px; }
-            .md\:text-4xl { font-size: 36px; }
-            .md\:text-lg { font-size: 18px; }
-            .md\:py-14 { padding-top: 56px; padding-bottom: 56px; }
-            .md\:py-20 { padding-top: 80px; padding-bottom: 80px; }
-            .md\:h-\[360px\] { height: 360px; }
-            .md\:p-3 { padding: 12px; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173328">
+<meta name="description" content="Ajude a campanha Gestos de Bondade para o tratamento do Cauê. Escolha um valor e contribua via PIX.">
+<title>Campanha do Cauê | Gestos de Bondade</title>
+<link rel="icon" type="image/png" href="assets/logo-gestos-bondade.png">
+<style>
+:root{--forest:#173328;--deep:#10281f;--soft-green:#e8efe9;--gold:#c77b22;--gold-dark:#a95d12;--cream:#f8f4e9;--paper:#fffefa;--ink:#1d2b24;--muted:#69736c;--line:#e7e1d2;--white:#fff;--green:#21834f;--shadow:0 22px 64px rgba(26,44,34,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}body.modal-open{overflow:hidden}button,input,textarea{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid rgba(199,123,34,.6);outline-offset:3px}.container{width:min(1120px,calc(100% - 40px));margin:0 auto}
+.topbar{min-height:94px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 0}.brand{display:inline-flex;align-items:center;gap:12px;color:var(--forest);text-decoration:none}.brand img{display:block;width:64px;height:64px;border-radius:50%;object-fit:contain}.brand-copy{display:grid;gap:1px}.brand-copy strong{font-size:16px;letter-spacing:-.02em}.brand-copy span{color:var(--muted);font-size:12px}
+.primary-button,.secondary-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;border:0;border-radius:999px;padding:0 22px;font-weight:800;text-decoration:none;transition:transform .16s,background .16s,box-shadow .16s}.primary-button{color:var(--white);background:var(--forest);box-shadow:0 9px 20px rgba(23,51,40,.17)}.primary-button:hover{background:var(--deep);transform:translateY(-1px)}.secondary-button{color:var(--forest);background:var(--soft-green)}.secondary-button:hover{background:#dce8dd}
+.hero-section{padding:14px 0 62px}.hero-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,370px);align-items:center;gap:clamp(28px,5vw,64px);padding:clamp(24px,5vw,58px);border:1px solid #eee7d6;border-radius:32px;background:radial-gradient(circle at 4% 5%,rgba(199,123,34,.10),transparent 28%),linear-gradient(135deg,#fcf8ed,#f4f0e4);box-shadow:var(--shadow)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0 0 15px;color:var(--gold-dark);font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}.eyebrow:before{width:8px;height:8px;border-radius:50%;background:var(--gold);content:""}h1,h2,h3,p{margin-top:0}h1{max-width:680px;margin-bottom:16px;color:var(--forest);font-size:clamp(34px,5.4vw,60px);font-weight:900;letter-spacing:-.055em;line-height:1.02}.hero-intro{max-width:620px;margin-bottom:24px;color:#536159;font-size:17px;line-height:1.7}
+.campaign-box{max-width:630px;margin:24px 0;padding:20px;border:1px solid rgba(23,51,40,.08);border-radius:20px;background:rgba(255,254,250,.92)}.campaign-heading{display:flex;justify-content:space-between;gap:12px;color:var(--forest);font-size:13px;font-weight:900}.campaign-heading span:last-child{color:var(--gold-dark)}.progress-track{height:12px;overflow:hidden;margin-top:13px;border-radius:999px;background:#e6e9e2}.progress-fill{width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--forest),#3e8055);transition:width .45s ease}.stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px;text-align:center}.stat{min-width:0;padding:4px}.stat strong{display:block;overflow-wrap:anywhere;color:var(--forest);font-size:clamp(16px,2.2vw,23px);font-weight:900;letter-spacing:-.04em;line-height:1.12}.stat span{display:block;margin-top:5px;color:var(--muted);font-size:11px}.campaign-note{margin:13px 0 0;color:var(--muted);font-size:11px;line-height:1.5}
+.quick-donate{margin-top:26px}.quick-label{margin:0 0 11px;color:var(--forest);font-size:14px;font-weight:900}.quick-amounts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;max-width:630px}.quick-amount{min-height:48px;border:1px solid #d6ddcf;border-radius:13px;color:var(--forest);background:var(--paper);font-size:14px;font-weight:900;transition:.16s}.quick-amount:hover{border-color:var(--gold);color:var(--white);background:var(--gold);transform:translateY(-2px)}.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:17px}.payment-hint{margin:12px 0 0;color:var(--muted);font-size:11px}.media-column{width:100%;justify-self:center}.media-frame{width:min(100%,330px);aspect-ratio:9/16;overflow:hidden;margin:auto;border:7px solid rgba(255,255,255,.72);border-radius:27px;background:#e7e0d0;box-shadow:0 18px 42px rgba(23,51,40,.22)}.media-frame video{display:block;width:100%;height:100%;object-fit:cover}.media-caption{margin:12px 0 0;color:var(--muted);font-size:11px;text-align:center}
+.section{padding:62px 0}.section-soft{background:var(--cream)}.section-heading{max-width:680px;margin:0 auto 30px;text-align:center}.section-heading .eyebrow{margin-bottom:10px}h2{color:var(--forest);font-size:clamp(26px,4vw,40px);font-weight:900;letter-spacing:-.045em;line-height:1.1}.section-heading p{margin:12px 0 0;color:var(--muted);line-height:1.7}.story-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}.info-card{padding:clamp(22px,4vw,34px);border:1px solid var(--line);border-radius:22px;background:var(--paper)}.info-card h3{margin-bottom:10px;color:var(--forest);font-size:19px}.info-card p{margin-bottom:0;color:var(--muted);line-height:1.75}.cost-callout{border-color:rgba(199,123,34,.25);background:#fff8e9}.cost-callout strong{display:block;margin:12px 0 8px;color:var(--gold-dark);font-size:32px;font-weight:900;letter-spacing:-.04em}.cost-callout .disclosure{margin-top:12px;color:#6e604a;font-size:12px}.how-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.how-card{padding:22px;border-radius:18px;background:var(--paper);box-shadow:0 8px 24px rgba(23,51,40,.06)}.how-number{display:grid;width:34px;height:34px;place-items:center;margin-bottom:14px;border-radius:50%;color:var(--white);background:var(--forest);font-size:14px;font-weight:900}.how-card h3{margin-bottom:7px;color:var(--forest);font-size:16px}.how-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.65}
+.faq-list{max-width:760px;margin:0 auto}.faq-item{border-bottom:1px solid var(--line)}.faq-item summary{padding:18px 0;color:var(--forest);cursor:pointer;font-weight:800;list-style:none}.faq-item summary::-webkit-details-marker{display:none}.faq-item summary:after{float:right;color:var(--gold-dark);content:"+";font-size:20px;line-height:1}.faq-item[open] summary:after{content:"−"}.faq-item p{max-width:680px;margin:0;padding:0 22px 18px 0;color:var(--muted);font-size:14px;line-height:1.75}.final-cta{padding:40px 24px;border-radius:26px;color:var(--white);background:var(--forest);text-align:center}.final-cta h2{margin-bottom:12px;color:var(--white)}.final-cta p{max-width:560px;margin:0 auto 20px;color:rgba(255,255,255,.78)}.final-cta .primary-button{color:var(--forest);background:#f2bd68}.final-cta .primary-button:hover{background:#ffd58e}.footer{padding:34px 0 46px;color:var(--muted);text-align:center}.footer-brand{display:inline-flex;align-items:center;gap:10px;color:var(--forest);font-weight:900;text-decoration:none}.footer-brand img{width:48px;height:48px;border-radius:50%;object-fit:contain}.footer p{margin:9px 0 0;font-size:12px}
+#donation-modal{position:fixed;z-index:50;inset:0;display:none;align-items:flex-end;justify-content:center;padding:0;background:rgba(13,28,21,.58)}#donation-modal:not(.hidden){display:flex}.donation-panel{position:relative;width:min(100%,520px);max-height:96vh;overflow-y:auto;padding:25px 22px calc(25px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;background:var(--paper);box-shadow:0 20px 70px rgba(0,0,0,.25)}.modal-close{position:absolute;top:16px;right:16px;display:grid;width:40px;height:40px;place-items:center;border:0;border-radius:50%;color:var(--forest);background:var(--cream);font-size:24px}.modal-title{max-width:390px;margin:2px 48px 4px 0;color:var(--forest);font-size:23px;font-weight:900;letter-spacing:-.035em;line-height:1.15}.modal-subtitle{margin:0;color:var(--muted);font-size:13px}.modal-stats{display:flex;justify-content:space-between;gap:12px;margin-top:18px;color:var(--forest);font-size:12px;font-weight:900}.modal-stats span:last-child{color:var(--gold-dark)}.form-label{display:block;margin:17px 0 7px;color:var(--forest);font-size:12px;font-weight:800}.amount-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.amount-option{min-height:45px;border:1px solid var(--line);border-radius:12px;color:var(--forest);background:var(--white);font-weight:900}.amount-option.active,.amount-option:hover{border-color:var(--forest);color:var(--white);background:var(--forest)}.field{display:block;width:100%;min-height:47px;border:1px solid #d9ded7;border-radius:11px;padding:11px 13px;color:var(--ink);background:var(--white)}.field::placeholder{color:#9aa39b}.money-field{position:relative}.money-prefix{position:absolute;top:50%;left:13px;color:var(--muted);font-size:14px;font-weight:800;transform:translateY(-50%)}.money-field .field{padding-left:43px}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.checkbox-row{display:flex;align-items:center;gap:9px;margin-top:15px;color:var(--muted);font-size:12px}.checkbox-row input{width:17px;height:17px;accent-color:var(--forest)}.pay-button{width:100%;margin-top:18px}.trust-note{margin:10px 0 0;color:var(--muted);font-size:11px;text-align:center}.pix-panel{margin-top:18px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--cream)}.qr-placeholder{display:grid;min-height:150px;place-items:center;border-radius:12px;color:var(--muted);background:var(--white);font-size:13px;text-align:center}.qr-image{display:block;width:min(200px,100%);height:auto;margin:0 auto}.pix-copy-row{display:flex;gap:8px;margin-top:12px}.pix-copy-row .field{min-width:0;font-size:11px}.copy-button{flex:0 0 48px;border:0;border-radius:11px;color:var(--white);background:var(--forest);font-size:18px}.feedback{margin:8px 0 0;color:var(--green);font-size:12px;font-weight:800}.hidden{display:none!important}.mobile-donate-bar{display:none}
+@media(min-width:700px){#donation-modal{align-items:center;padding:20px}.donation-panel{max-height:92vh;border-radius:24px}}
+@media(max-width:760px){.container{width:min(100% - 28px,600px)}.topbar{min-height:76px}.brand img{width:54px;height:54px}.brand-copy strong{font-size:14px}.brand-copy span{font-size:10px}.topbar .primary-button{min-height:42px;padding:0 15px;font-size:12px}.hero-section{padding:8px 0 42px}.hero-card{grid-template-columns:minmax(0,1fr);gap:27px;padding:24px 18px;border-radius:24px}h1{font-size:clamp(34px,10vw,48px)}.hero-intro{font-size:15px}.campaign-box{padding:16px 12px}.stat-grid{gap:2px}.stat strong{font-size:clamp(14px,4.6vw,19px)}.stat span{font-size:10px}.quick-amounts{grid-template-columns:repeat(3,minmax(0,1fr))}.quick-amount{min-height:46px}.media-frame{width:min(76vw,310px)}.section{padding:46px 0}.story-grid,.how-grid{grid-template-columns:minmax(0,1fr)}.final-cta{padding:32px 18px}.mobile-donate-bar{position:fixed;z-index:20;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:rgba(255,254,250,.96);backdrop-filter:blur(12px)}.mobile-donate-bar span{color:var(--forest);font-size:12px;font-weight:900}.mobile-donate-bar .primary-button{min-height:42px;padding:0 17px;font-size:12px}body{padding-bottom:68px}}
+@media(max-width:390px){.brand{gap:8px}.brand img{width:46px;height:46px}.brand-copy strong{font-size:12px}.topbar .primary-button{min-height:39px;padding:0 11px}.quick-amounts{gap:7px}.quick-amount{font-size:13px}.donation-panel{padding-right:16px;padding-left:16px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+.media-frame{position:relative}.video-sound-button{position:absolute;z-index:2;left:50%;bottom:54px;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 17px;border:1px solid rgba(255,255,255,.8);border-radius:999px;color:var(--forest);background:rgba(255,254,250,.96);box-shadow:0 8px 24px rgba(0,0,0,.24);font-size:13px;font-weight:900;white-space:nowrap;transform:translateX(-50%)}.video-sound-button:after{position:absolute;inset:-5px;border:2px solid rgba(255,254,250,.85);border-radius:inherit;content:"";pointer-events:none;animation:soundPulse 1.5s ease-out infinite}.video-sound-button.is-active:after{display:none}@keyframes soundPulse{0%{opacity:.8;transform:scale(.96)}100%{opacity:0;transform:scale(1.28)}}@media(prefers-reduced-motion:reduce){.video-sound-button:after{animation:none}}
+</style>
 </head>
 <body>
-    <main id="top" class="page-shell">
-        <header class="flex justify-center border-b border-gray-100 bg-white py-7">
-            <a href="#top" aria-label="Instituição Leão de Judá">
-                <img class="logo-mark" src="assets/leao-logo.jpeg" alt="Lar de Idosos Leão de Judá">
-            </a>
-        </header>
-
-        <section class="content py-10 md:py-14">
-            <div class="hero-card">
-                <h1 class="mx-auto max-w-[620px] text-2xl font-black leading-tight text-[var(--blue)] md:text-4xl">
-                    Seja a esperança neste mês de Maio. <span class="text-[var(--orange)]">Seu apoio ajuda nossos idosos a terem alimentação e medicamentos todos os dias.</span>
-                </h1>
-                <p class="mx-auto mt-6 max-w-[560px] text-base leading-7 text-[var(--muted)] md:text-lg">
-                    Todos os dias, nossos idosos precisam desse lar para viver com dignidade.
-                </p>
-
-                <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
-                    <div class="avatar-stack" aria-hidden="true">
-                        <span class="avatar">A</span>
-                        <span class="avatar alt">M</span>
-                        <span class="avatar">R</span>
-                        <span class="avatar">C</span>
-                        <span class="avatar">+</span>
-                    </div>
-                    <p class="text-sm font-bold"><span id="donor-count">+250</span> pessoas já doaram este mês</p>
-                </div>
-
-                <div class="hero-media mt-8">
-                    <video autoplay muted loop playsinline controls preload="auto" poster="assets/leao-banner2.jpeg" aria-label="Vídeo da Instituição Leão de Judá">
-                        <source src="assets/leao-video.mp4" type="video/mp4">
-                    </video>
-                </div>
-
-                <div class="progress-card mt-7 text-left">
-                    <div class="mb-3 flex items-center justify-between gap-4 text-sm font-black text-[var(--blue)]">
-                        <span class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-[var(--blue)]"></span> MAIO 2026</span>
-                        <span id="progress-label">22%</span>
-                    </div>
-                    <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
-                    <div class="campaign-stats mt-5 grid gap-3 text-center">
-                        <div class="campaign-stat"><p id="raised-value" class="campaign-stat-value text-xl font-black md:text-2xl">R$ 12.976</p><p class="mt-1 text-xs text-[var(--muted)]">arrecadados</p></div>
-                        <div class="campaign-stat"><p id="donor-count-card" class="campaign-stat-value text-xl font-black md:text-2xl">+250</p><p class="mt-1 text-xs text-[var(--muted)]">doadores</p></div>
-                        <div class="campaign-stat"><p id="goal-value" class="campaign-stat-value text-xl font-black md:text-2xl">R$ 60,250</p><p class="mt-1 text-xs text-[var(--muted)]">meta</p></div>
-                    </div>
-                </div>
-                <div class="psalm-card mt-4">
-                    <strong>Salmos 41:1</strong>
-                    <p>Bem-aventurado é aquele que atende ao pobre; o Senhor o livrará no dia do mal.</p>
-                </div>
-
-                <button onclick="openDonation()" class="btn-primary donation-cta mt-8">
-                    <i data-lucide="heart" class="h-5 w-5"></i>
-                    AJUDAR UM IDOSO
-                </button>
-
-                <div class="mt-7 flex flex-wrap items-center justify-center gap-4 text-sm text-[var(--muted)]">
-                    <span class="inline-flex items-center gap-1"><i data-lucide="map-pin" class="h-4 w-4"></i> Várzea Paulista, SP</span>
-                    <span>CNPJ 19.490.347/0001-98</span>
-                    <span class="verified-pill"><img src="assets/verificado.png" alt="" class="h-4 w-4 object-contain"> Instituição Verificada</span>
-                </div>
-            </div>
-        </section>
-
-        <section class="needs-section py-14 md:py-20">
-            <div class="wide-content">
-                <h2 class="text-center text-3xl font-black text-[var(--blue)] md:text-4xl">Prestação de contas</h2>
-                <details class="accounts-details" open>
-                    <summary>
-                        <span>Necessidades - Maio 2026</span>
-                        <i data-lucide="chevron-down" class="h-5 w-5"></i>
-                    </summary>
-                    <div class="accounts-grid md:grid-cols-2">
-                        <div class="need-card"><span>3 vagas sociais</span><strong>R$ 8.600</strong></div>
-                        <div class="need-card"><span>Reforma do telhado</span><strong>R$ 15.000</strong></div>
-                        <div class="need-card"><span>Contas atrasadas</span><strong>R$ 14.200</strong></div>
-                        <div class="need-card"><span>Medicamentos contínuos</span><strong>R$ 12.000</strong></div>
-                        <div class="need-card"><span>Toldo externo (vigilância sanitária)</span><strong>R$ 6.450</strong></div>
-                        <div class="need-card"><span>Manutenção hidráulica e elétrica</span><strong>R$ 4.000</strong></div>
-                        <div class="total-card md:col-span-1"><span>Total necessário</span><strong>R$ 60.250</strong></div>
-                    </div>
-                </details>
-                <img class="mx-auto mt-12 h-[260px] w-full max-w-[860px] rounded-2xl object-cover md:h-[360px]" src="assets/leao-refeitorio.jpg" alt="Refeitório da instituição com idosos almoçando">
-            </div>
-        </section>
-
-        <section class="content py-14 text-center md:py-20">
-            <p class="text-xs font-black uppercase tracking-[0.18em] text-[var(--orange)]">Nossa missão</p>
-            <h2 class="mt-3 text-2xl font-black text-[var(--blue)] md:text-3xl">Amor em Ação</h2>
-            <p class="text-sm text-[var(--muted)]">Transformando vidas desde 2012</p>
-            <div class="mx-auto mt-7 max-w-[560px] space-y-5 text-sm leading-8 text-[var(--muted)]">
-                <p>Muitas pessoas chegam até o Leão de Judá sem esperança e sem ter a quem recorrer. Nosso objetivo não é apenas oferecer um teto ou uma refeição, mas restaurar a dignidade e lembrar a cada acolhido que eles são amados e importantes.</p>
-                <p>Com o seu apoio, conseguimos manter nossas portas abertas todos os dias, transformando histórias de dor em novos recomeços.</p>
-            </div>
-            <button onclick="openDonation()" class="btn-primary donation-cta mt-8">
-                <i data-lucide="heart" class="h-4 w-4"></i>
-                AJUDAR UM IDOSO
-            </button>
-        </section>
-
-        <section class="mission-box">
-            <div class="content">
-                <h2 class="text-2xl font-black text-[var(--blue)] md:text-3xl">As contas chegam sem perguntar se a gente tem</h2>
-                <p class="mx-auto mt-7 max-w-[560px] text-sm leading-8 text-[var(--muted)]">
-                    As pessoas acham que um lar funciona só com boa vontade. Mas a verdade é que todos os dias nossa equipe luta para garantir comida, fraldas geriátricas, remédios, luz e água.
-                </p>
-                <div class="alert-box">
-                    Modo de sobrevivência: acumulamos uma dívida de quase R$ 60.000 e nossos estoques estão no limite. Se não pagarmos essas contas, o lar pode fechar e eles perderão a verdadeira família que construíram aqui.
-                </div>
-                <button onclick="openDonation()" class="btn-primary donation-cta mt-8">
-                    <i data-lucide="heart" class="h-4 w-4"></i>
-                    AJUDAR UM IDOSO
-                </button>
-            </div>
-        </section>
-
-        <section class="needs-section py-14 md:py-20">
-            <div class="wide-content">
-                <h2 class="text-center text-2xl font-black text-[var(--blue)] md:text-3xl">Quem Somos</h2>
-                <p class="mx-auto mt-7 max-w-[560px] text-center text-sm leading-8 text-[var(--muted)]">
-                    A Instituição Leão de Judá trabalha incansavelmente para acolher e transformar a vida de dezenas de pessoas que enfrentam abandono e vulnerabilidade. Oferecemos alimento, cuidados médicos, suporte psicológico e, acima de tudo, amor de uma família.
-                </p>
-                <div class="mt-8 grid gap-4 md:grid-cols-4">
-                    <article class="area-card">
-                        <img src="assets/leao-refeitorio.jpg" alt="Refeitório principal">
-                        <div class="p-4 text-center"><h3 class="font-black text-[var(--blue)]">Refeitório Principal</h3><p class="mt-2 text-xs text-[var(--muted)]">Estrutura</p></div>
-                    </article>
-                    <article class="area-card">
-                        <img src="assets/leao-acolhimento.png" alt="Acolhimento a idoso">
-                        <div class="p-4 text-center"><h3 class="font-black text-[var(--blue)]">Casa de Acolhimento</h3><p class="mt-2 text-xs text-[var(--muted)]">Acolhimento</p></div>
-                    </article>
-                    <article class="area-card">
-                        <img src="assets/leao-atividades.png" alt="Atividades com idosos">
-                        <div class="p-4 text-center"><h3 class="font-black text-[var(--blue)]">Apoio e Integração</h3><p class="mt-2 text-xs text-[var(--muted)]">Atividades</p></div>
-                    </article>
-                    <article class="area-card">
-                        <img src="assets/leao-banner1.jpeg" alt="Equipe cuidando de idoso">
-                        <div class="p-4 text-center"><h3 class="font-black text-[var(--blue)]">Nossa Equipe de Cuidado</h3><p class="mt-2 text-xs text-[var(--muted)]">Funcionários</p></div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section class="content py-14 text-center md:py-20">
-            <h2 class="text-2xl font-black text-[var(--blue)] md:text-3xl">Para onde vai a sua doação?</h2>
-            <p class="mx-auto mt-6 max-w-[520px] text-sm leading-7 text-[var(--muted)]">
-                100% da sua doação é utilizada para manter o funcionamento do lar e garantir o bem-estar dos nossos idosos.
-            </p>
-            <div class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-6">
-                <div class="use-card"><div class="text-3xl">🍲</div><h3 class="mt-3 text-sm font-black text-[var(--blue)]">Alimentação</h3><p class="mt-2 text-xs text-[var(--muted)]">Refeições nutritivas todos os dias</p></div>
-                <div class="use-card"><div class="text-3xl">💊</div><h3 class="mt-3 text-sm font-black text-[var(--blue)]">Medicamento</h3><p class="mt-2 text-xs text-[var(--muted)]">Remédios essenciais para os idosos</p></div>
-                <div class="use-card"><div class="text-3xl">🧼</div><h3 class="mt-3 text-sm font-black text-[var(--blue)]">Higiene</h3><p class="mt-2 text-xs text-[var(--muted)]">Fraldas geriátricas e produtos de higiene</p></div>
-                <div class="use-card"><div class="text-3xl">💡</div><h3 class="mt-3 text-sm font-black text-[var(--blue)]">Contas</h3><p class="mt-2 text-xs text-[var(--muted)]">Água, luz e manutenção do lar</p></div>
-                <div class="use-card"><div class="text-3xl">👥</div><h3 class="mt-3 text-sm font-black text-[var(--blue)]">Equipe</h3><p class="mt-2 text-xs text-[var(--muted)]">Cuidadores 24h para os idosos</p></div>
-                <div class="use-card"><div class="text-3xl">🏠</div><h3 class="mt-3 text-sm font-black text-[var(--blue)]">Estrutura</h3><p class="mt-2 text-xs text-[var(--muted)]">Reformas e melhorias no lar</p></div>
-            </div>
-
-            <div class="mt-10 grid gap-5 text-left md:grid-cols-2">
-                <div class="comparison-card border border-red-200 bg-red-50 text-red-700">
-                    <h3 class="font-black">⊖ Sem você...</h3>
-                    <ul class="mt-3 text-sm">
-                        <li><span>✕</span><span>Falta comida nutritiva no prato todos os dias</span></li>
-                        <li><span>✕</span><span>Faltam fraldas geriátricas e higiene básica</span></li>
-                        <li><span>✕</span><span>Faltam remédios essenciais para aliviar as dores</span></li>
-                        <li><span>✕</span><span>Não conseguimos manter nossos cuidadores 24h</span></li>
-                    </ul>
-                </div>
-                <div class="comparison-card border border-green-200 bg-green-50 text-green-800">
-                    <h3 class="font-black">⊕ Com você...</h3>
-                    <ul class="mt-3 text-sm">
-                        <li><span>✓</span><span>Garantimos 5 refeições por dia para todos</span></li>
-                        <li><span>✓</span><span>Mantemos a higiene e dignidade dos idosos</span></li>
-                        <li><span>✓</span><span>Compramos todos os medicamentos necessários</span></li>
-                        <li><span>✓</span><span>Oferecemos cuidado 24h com amor e dedicação</span></li>
-                    </ul>
-                </div>
-            </div>
-
-            <button onclick="openDonation()" class="btn-primary donation-cta mt-8">
-                <i data-lucide="heart" class="h-4 w-4"></i>
-                AJUDAR UM IDOSO
-            </button>
-        </section>
-
-        <section class="faq-section py-14 md:py-20">
-            <div class="content">
-                <h2 class="text-center text-2xl font-black text-[var(--blue)] md:text-3xl">Perguntas Frequentes</h2>
-                <p class="mt-6 text-center text-sm text-[var(--muted)]">Tire suas dúvidas sobre doações e nosso trabalho</p>
-                <div class="mx-auto mt-8 max-w-[560px] space-y-4">
-                    <details class="faq-item">
-                        <summary>As doações são seguras?<i data-lucide="chevron-down" class="h-4 w-4"></i></summary>
-                        <p>Sim. Todo o processo de doação é protegido e seguro, garantindo que sua contribuição chegue ao lar de idosos com transparência.</p>
-                    </details>
-                    <details class="faq-item">
-                        <summary>Existe um valor mínimo para doar?<i data-lucide="chevron-down" class="h-4 w-4"></i></summary>
-                        <p>Você pode escolher um dos valores sugeridos ou informar um valor personalizado no formulário de doação.</p>
-                    </details>
-                    <details class="faq-item">
-                        <summary>Posso doar fraldas ou alimentos?<i data-lucide="chevron-down" class="h-4 w-4"></i></summary>
-                        <p>Sim. A instituição também recebe doações presenciais de itens essenciais para o cuidado diário dos idosos.</p>
-                    </details>
-                    <details class="faq-item">
-                        <summary>Como acompanho o trabalho de vocês?<i data-lucide="chevron-down" class="h-4 w-4"></i></summary>
-                        <p>Você pode visitar, acompanhar as atualizações da campanha e falar diretamente com a equipe da instituição.</p>
-                    </details>
-                    <details class="faq-item">
-                        <summary>Posso visitar a instituição?<i data-lucide="chevron-down" class="h-4 w-4"></i></summary>
-                        <p>Sim. Agende uma visita e venha conhecer o lar em Várzea Paulista, SP.</p>
-                    </details>
-                </div>
-            </div>
-        </section>
-
-        <section class="py-14 text-center md:py-20">
-            <div class="content">
-                <h2 class="text-2xl font-black text-[var(--blue)] md:text-3xl">Nossa Localização</h2>
-                <p class="mt-6 text-sm text-[var(--muted)]">Venha nos visitar, agende uma visita. Estamos em Várzea Paulista, SP.</p>
-                <div class="map-card mx-auto mt-8 max-w-[620px]">
-                    <iframe
-                        title="Mapa da Instituição Leão de Judá"
-                        loading="lazy"
-                        referrerpolicy="no-referrer-when-downgrade"
-                        src="https://www.google.com/maps?q=Av.%20Fern%C3%A3o%20Dias%20Paes%20Leme%2C%20723%2C%20V%C3%A1rzea%20Paulista%2C%20SP&output=embed">
-                    </iframe>
-                    <div class="bg-[var(--soft)] px-5 py-6">
-                        <p class="font-bold text-[var(--blue)]">Av. Fernão Dias Paes Leme, 723</p>
-                        <p class="mt-1 text-sm text-[var(--muted)]">Várzea Paulista, SP - CEP 13220-001</p>
-                        <a class="btn-primary mt-5" href="https://www.google.com/maps/search/?api=1&query=Av.%20Fern%C3%A3o%20Dias%20Paes%20Leme%2C%20723%2C%20V%C3%A1rzea%20Paulista%2C%20SP" target="_blank" rel="noopener">
-                            <i data-lucide="map-pin" class="h-4 w-4"></i>
-                            Abrir no Google Maps
-                        </a>
-                    </div>
-                </div>
-                <div class="mt-5 flex flex-wrap items-center justify-center gap-4 text-sm text-[var(--muted)]">
-                    <span class="inline-flex items-center gap-1"><i data-lucide="map-pin" class="h-4 w-4"></i> Várzea Paulista, SP</span>
-                    <span class="verified-pill"><img src="assets/verificado.png" alt="" class="h-4 w-4 object-contain"> Instituição Verificada</span>
-                </div>
-            </div>
-        </section>
-
-        <footer class="footer py-10 text-center">
-            <img class="logo-mark mx-auto" src="assets/leao-logo.jpeg" alt="Lar de Idosos Leão de Judá">
-            <p class="mt-6 text-xs font-bold">CNPJ 19.490.347/0001-98 - Várzea Paulista, SP</p>
-            <p class="mt-4 text-xs">© 2026 Todos os direitos reservados</p>
-        </footer>
-    </main>
-
-    <div id="donation-modal" class="fixed inset-0 z-50 hidden overflow-y-auto overscroll-contain bg-black/40">
-        <div class="flex min-h-[100dvh] justify-end">
-            <aside class="modal-shell donation-panel relative overflow-y-auto p-2 shadow-2xl md:p-3">
-                <button onclick="closeDonation()" class="absolute right-3 top-3 rounded-full p-2 text-gray-600 hover:bg-gray-100" aria-label="Fechar doação">
-                    <i data-lucide="x" class="h-4 w-4"></i>
-                </button>
-
-                <div class="px-1 pb-8 pt-8">
-                    <h2 class="max-w-[320px] text-lg font-black leading-6">Instituição Leão de Judá - Lar para idosos</h2>
-                    <p id="modal-raised-value" class="mt-5 text-xl font-black">R$ 12.976</p>
-                    <p id="modal-progress-label" class="mt-1 text-xs text-gray-500">arrecadados de R$ 60,250</p>
-                    <div class="mt-3 progress-bar"><div id="modal-progress-fill" class="progress-fill"></div></div>
-                    <p class="mt-2 text-[11px] text-gray-500"><span id="modal-percentage">22%</span> Completo</p>
-
-                    <form id="donation-form" class="mt-5">
-                        <label class="text-xs font-bold text-gray-700">Escolha o valor da sua contribuição:</label>
-                        <div id="amount-grid" class="mt-3 grid grid-cols-2 gap-2">
-                            <button type="button" class="amount-btn active" data-value="5">R$ 5</button>
-                            <button type="button" class="amount-btn" data-value="20">R$ 20</button>
-                            <button type="button" class="amount-btn" data-value="30">R$ 30</button>
-                            <button type="button" class="amount-btn" data-value="50">R$ 50</button>
-                            <button type="button" class="amount-btn" data-value="100">R$ 100</button>
-                            <button type="button" class="amount-btn" data-value="150">R$ 150</button>
-                            <button type="button" class="amount-btn" data-value="200">R$ 200</button>
-                            <button type="button" class="amount-btn" data-value="250">R$ 250</button>
-                            <button type="button" class="amount-btn" data-value="500">R$ 500</button>
-                            <button type="button" class="amount-btn col-span-2" data-value="1000">R$ 1.000</button>
-                        </div>
-
-                        <label class="mt-4 block text-xs font-bold text-gray-700">Valor personalizado</label>
-                        <div class="money-field">
-                            <span class="money-prefix">R$</span>
-                            <input id="custom-amount" class="field" inputmode="decimal" placeholder="0,00">
-                        </div>
-
-                        <label class="mt-4 block text-xs font-bold text-gray-700">Seu nome</label>
-                        <input id="cust-name" class="field mt-2" autocomplete="name" placeholder="Digite seu nome">
-
-                        <div class="mt-3 flex items-center gap-2">
-                            <input id="anonymous" type="checkbox" class="h-4 w-4 accent-[var(--blue)]">
-                            <label for="anonymous" class="text-xs text-gray-700">Doar anonimamente</label>
-                        </div>
-
-                        <label class="mt-4 block text-xs font-bold text-gray-700">Mensagem (opcional)</label>
-                        <textarea id="support-message" class="field mt-2 min-h-[72px] resize-y" placeholder="Adicione uma mensagem de apoio"></textarea>
-
-                        <button id="pay-btn" type="submit" class="btn-primary donation-cta mt-5 w-full px-6 py-4 disabled:cursor-not-allowed disabled:opacity-70">
-                            AJUDAR UM IDOSO
-                            <i data-lucide="hand-heart" class="h-4 w-4"></i>
-                        </button>
-                        <p class="trust-line mt-3 w-full"><img src="assets/verificado.png" alt="" class="verified-icon"> Pagamento 100% seguro e verificado</p>
-                    </form>
-
-                    <div id="pix-panel" class="mt-5 hidden rounded-md border border-gray-200 bg-gray-50 p-3">
-                        <div id="pix-qr-placeholder" class="flex h-52 items-center justify-center rounded-md bg-white text-sm font-bold text-gray-400">QR Code PIX</div>
-                        <img id="pix-qr-image" class="mx-auto hidden h-52 w-52 object-contain" alt="QR Code PIX">
-                        <div id="payment-thanks" class="mt-3 hidden rounded-md border border-[var(--green)]/30 bg-[var(--green)]/10 p-3 text-sm font-bold text-[var(--green)]">
-                            Obrigado pela ajuda ao Lar de Idosos Leão de Judá. Sua doação foi confirmada com sucesso.
-                        </div>
-                        <div class="mt-3 flex gap-2">
-                            <input id="pix-code" readonly class="min-w-0 flex-1 rounded-md border border-gray-200 bg-white px-3 py-3 text-xs text-gray-600">
-                            <button onclick="copyPix()" type="button" class="rounded-md bg-gray-900 px-4 py-3 text-white" aria-label="Copiar código PIX">
-                                <i data-lucide="copy" class="h-4 w-4"></i>
-                            </button>
-                        </div>
-                        <p id="copy-feedback" class="mt-2 hidden text-sm font-bold text-[var(--green)]">Código PIX copiado.</p>
-                    </div>
-                </div>
-            </aside>
-        </div>
-    </div>
-
-    <script>
-        const CAMPAIGN_GOAL_AMOUNT = 60250;
-        const DEFAULT_STATS = { raised: 12976, goal: CAMPAIGN_GOAL_AMOUNT, percentage: 22, donationCount: 250 };
-        let selectedAmount = 5;
-        let paymentStatusTimer = null;
-        let paymentStatusChecks = 0;
-        let donationModalOpen = false;
-
-        function formatCurrency(value) {
-            return Number(value || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
-        }
-
-        function formatGoalCurrency(value) {
-            return `R$ ${Number(value || 0).toLocaleString("en-US", { maximumFractionDigits: 0 })}`;
-        }
-
-        function parseMoney(value) {
-            const normalized = String(value || "")
-                .replace(/[^\d,.-]/g, "")
-                .replace(/\./g, "")
-                .replace(",", ".");
-            return Number(normalized);
-        }
-
-        function setText(id, value) {
-            const element = document.getElementById(id);
-            if (element) element.innerText = value;
-        }
-
-        function updateStatsUI(stats = DEFAULT_STATS) {
-            const raised = Number(stats.raised ?? DEFAULT_STATS.raised);
-            const goal = CAMPAIGN_GOAL_AMOUNT;
-            const donationCount = Number(stats.donationCount ?? DEFAULT_STATS.donationCount);
-            const percentage = goal > 0 ? Math.min(100, Math.round((raised / goal) * 100)) : 0;
-
-            setText("raised-value", formatCurrency(raised));
-            setText("goal-value", formatGoalCurrency(goal));
-            setText("progress-label", `${percentage}%`);
-            setText("donor-count", `+${donationCount.toLocaleString("pt-BR")}`);
-            setText("donor-count-card", `+${donationCount.toLocaleString("pt-BR")}`);
-            document.getElementById("progress-fill").style.width = `${percentage}%`;
-            setText("modal-raised-value", formatCurrency(raised));
-            setText("modal-progress-label", `arrecadados de ${formatGoalCurrency(goal)}`);
-            setText("modal-percentage", `${percentage}%`);
-            document.getElementById("modal-progress-fill").style.width = `${percentage}%`;
-        }
-
-        async function loadDonationStats() {
-            try {
-                const response = await fetch("/api/payments/stats");
-                if (!response.ok) throw new Error("stats unavailable");
-                updateStatsUI(await response.json());
-            } catch (error) {
-                updateStatsUI(DEFAULT_STATS);
-            }
-        }
-
-        function getAdTrackingParams() {
-            const params = new URLSearchParams(window.location.search);
-            const pick = (...keys) => keys.map((key) => params.get(key)).find(Boolean) || "";
-
-            return {
-                src: pick("src", "fbclid", "gclid", "ttclid"),
-                utm_source: pick("utm_source"),
-                utm_medium: pick("utm_medium"),
-                utm_campaign: pick("utm_campaign"),
-                utm_term: pick("utm_term"),
-                utm_content: pick("utm_content"),
-            };
-        }
-
-        function trackSiteEntryCharge() {
-            const storageKey = "entryTrackingChargeCreated";
-
-            try {
-                if (sessionStorage.getItem(storageKey)) return;
-                sessionStorage.setItem(storageKey, "1");
-            } catch (error) {
-                console.warn("Session storage indisponivel para rastreio:", error);
-            }
-
-            fetch("/api/payments/entry-track", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ tracking: getAdTrackingParams() }),
-                keepalive: true,
-            }).catch((error) => {
-                console.warn("Rastreio interno de entrada indisponivel:", error);
-            });
-        }
-
-        function showDonationModal() {
-            const modal = document.getElementById("donation-modal");
-            donationModalOpen = true;
-            modal.classList.remove("hidden");
-            document.body.style.overflow = "hidden";
-            modal.scrollTop = 0;
-            const panel = modal.querySelector(".donation-panel");
-            if (panel) panel.scrollTop = 0;
-            setTimeout(() => modal.classList.add("modal-active"), 20);
-            lucide.createIcons();
-        }
-
-        function hideDonationModal() {
-            const modal = document.getElementById("donation-modal");
-            donationModalOpen = false;
-            modal.classList.remove("modal-active");
-            document.body.style.overflow = "auto";
-            stopPaymentStatusPolling();
-            setTimeout(() => modal.classList.add("hidden"), 180);
-        }
-
-        function openDonation() {
-            if (donationModalOpen) return;
-            showDonationModal();
-            if (!history.state || !history.state.donationModal) {
-                history.pushState({ donationModal: true }, "", window.location.href);
-            }
-        }
-
-        function closeDonation(options = {}) {
-            if (!donationModalOpen) return;
-            if (!options.fromHistory && history.state && history.state.donationModal) {
-                history.back();
-                return;
-            }
-            hideDonationModal();
-        }
-
-        window.addEventListener("popstate", () => {
-            if (donationModalOpen) closeDonation({ fromHistory: true });
-        });
-
-        function getFieldValue(id) {
-            const field = document.getElementById(id);
-            return field ? field.value.trim() : "";
-        }
-
-        function getDonationAmount() {
-            const custom = parseMoney(getFieldValue("custom-amount"));
-            return Number.isFinite(custom) && custom > 0 ? custom : selectedAmount;
-        }
-
-        async function processDonation() {
-            const btn = document.getElementById("pay-btn");
-            const amount = getDonationAmount();
-            const anonymous = document.getElementById("anonymous").checked;
-            const name = anonymous ? "Doador anônimo" : getFieldValue("cust-name");
-            const email = "doacao@leaodejuda.org.br";
-            const message = getFieldValue("support-message");
-            const missingFields = [];
-
-            if (!name) missingFields.push("nome");
-            if (!Number.isFinite(amount) || amount <= 0) missingFields.push("valor da doação");
-
-            if (missingFields.length) {
-                alert(`Preencha: ${missingFields.join(", ")}`);
-                return;
-            }
-
-            btn.disabled = true;
-            btn.innerHTML = '<i data-lucide="loader-2" class="h-5 w-5 animate-spin"></i> Gerando PIX...';
-            lucide.createIcons();
-            stopPaymentStatusPolling();
-            document.getElementById("payment-thanks").classList.add("hidden");
-
-            try {
-                const response = await fetch("/api/payments/checkout", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                        items: [{ id: 1, title: "Doação Instituição Leão de Judá", price: amount, qty: 1, message }],
-                        customer: { name, cpf: "00000000000", email },
-                        delivery: { cep: "00000-000", address: "Doação online", number: "0", city: "Online", complement: message },
-                        tracking: getAdTrackingParams()
-                    })
-                });
-
-                const data = await response.json();
-                if (!response.ok) throw new Error(data.error || "Falha ao gerar pagamento");
-
-                const pixCode = data.pix_code || data.pix_qr_code || data.transaction_hash;
-                if (!pixCode) throw new Error("A IronPay não retornou um código PIX válido.");
-
-                const transactionHash = data.transaction_hash || data.transactionHash || data.raw?.transaction_hash || data.raw?.hash;
-
-                document.getElementById("pix-code").value = pixCode;
-                renderPixQr(data.pix_base64, pixCode);
-                showPixPanel();
-                startPaymentStatusPolling(transactionHash);
-                if (data.stats) updateStatsUI(data.stats);
-            } catch (error) {
-                console.error(error);
-                alert("Erro ao gerar PIX. Verifique os dados e tente novamente.");
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = 'AJUDAR UM IDOSO <i data-lucide="hand-heart" class="h-4 w-4"></i>';
-                lucide.createIcons();
-            }
-        }
-
-        function showPixPanel() {
-            const panel = document.getElementById("pix-panel");
-            panel.classList.remove("hidden");
-
-            requestAnimationFrame(() => {
-                panel.scrollIntoView({ behavior: "smooth", block: "start" });
-            });
-        }
-
-        function stopPaymentStatusPolling() {
-            if (paymentStatusTimer) {
-                clearInterval(paymentStatusTimer);
-                paymentStatusTimer = null;
-            }
-            paymentStatusChecks = 0;
-        }
-
-        async function checkPaymentStatus(transactionHash) {
-            if (!transactionHash) return;
-
-            try {
-                const response = await fetch(`/api/payments/status/${encodeURIComponent(transactionHash)}`);
-                if (!response.ok) return;
-
-                const data = await response.json();
-                if (data.isPaid || data.status === "paid") {
-                    stopPaymentStatusPolling();
-                    document.getElementById("payment-thanks").classList.remove("hidden");
-                    loadDonationStats();
-                }
-            } catch (error) {
-                console.warn("Status do pagamento indisponivel:", error);
-            }
-        }
-
-        function startPaymentStatusPolling(transactionHash) {
-            stopPaymentStatusPolling();
-            if (!transactionHash) return;
-
-            checkPaymentStatus(transactionHash);
-            paymentStatusTimer = setInterval(() => {
-                paymentStatusChecks += 1;
-                if (paymentStatusChecks > 150) {
-                    stopPaymentStatusPolling();
-                    return;
-                }
-                checkPaymentStatus(transactionHash);
-            }, 4000);
-        }
-
-        function renderPixQr(base64Qr, pixCode) {
-            const image = document.getElementById("pix-qr-image");
-            const placeholder = document.getElementById("pix-qr-placeholder");
-
-            image.src = base64Qr
-                ? (base64Qr.startsWith("data:image") ? base64Qr : `data:image/png;base64,${base64Qr}`)
-                : `https://quickchart.io/qr?size=320&text=${encodeURIComponent(pixCode)}`;
-
-            image.classList.remove("hidden");
-            placeholder.classList.add("hidden");
-        }
-
-        function copyPix() {
-            const input = document.getElementById("pix-code");
-            input.select();
-            navigator.clipboard.writeText(input.value);
-            const feedback = document.getElementById("copy-feedback");
-            feedback.classList.remove("hidden");
-            setTimeout(() => feedback.classList.add("hidden"), 2000);
-        }
-
-        document.querySelectorAll(".amount-btn").forEach((button) => {
-            button.addEventListener("click", () => {
-                selectedAmount = Number(button.dataset.value);
-                document.querySelectorAll(".amount-btn").forEach((item) => item.classList.remove("active"));
-                button.classList.add("active");
-                document.getElementById("custom-amount").value = "";
-            });
-        });
-
-        document.getElementById("custom-amount").addEventListener("input", () => {
-            document.querySelectorAll(".amount-btn").forEach((item) => item.classList.remove("active"));
-        });
-
-        document.getElementById("donation-form").addEventListener("submit", (event) => {
-            event.preventDefault();
-            processDonation();
-        });
-
-        trackSiteEntryCharge();
-        loadDonationStats();
-        lucide.createIcons();
-    </script>
+<header class="container topbar">
+<a class="brand" href="#top" aria-label="Gestos de Bondade"><img src="assets/logo-gestos-bondade.png" alt="Logo da ONG Gestos de Bondade"><span class="brand-copy"><strong>Gestos de Bondade</strong><span>Juntos, fazemos a diferença</span></span></a>
+<button class="primary-button" type="button" onclick="openDonation()">Fazer uma doação <span aria-hidden="true">♥</span></button>
+</header>
+<main id="top">
+<section class="hero-section"><div class="container hero-card">
+<div>
+<p class="eyebrow">Campanha de solidariedade · Cauê</p>
+<h1>Um gesto de bondade pode ajudar Cauê a chegar ao tratamento.</h1>
+<p class="hero-intro">O vídeo da campanha conta a história do Cauê e da necessidade de um tratamento urgente. Cada contribuição ajuda esta mobilização a avançar.</p>
+<div class="campaign-box" aria-label="Progresso da campanha">
+<div class="campaign-heading"><span>Meta da campanha</span><span id="progress-label">11%</span></div>
+<div id="main-progress" class="progress-track" role="progressbar" aria-label="Progresso da campanha" aria-valuemin="0" aria-valuemax="100" aria-valuenow="11"><div id="progress-fill" class="progress-fill" style="width:11%"></div></div>
+<div class="stat-grid"><div class="stat"><strong id="raised-value">R$ 9.130</strong><span>já arrecadados</span></div><div class="stat"><strong id="goal-value">R$ 80.000</strong><span>meta</span></div><div class="stat"><strong id="donor-count-card">263</strong><span>doadores</span></div></div>
+<p class="campaign-note">O total soma o valor-base registrado e as doações confirmadas pelo checkout. Pagamentos pendentes entram após a confirmação.</p>
+</div>
+<div class="quick-donate"><p class="quick-label">Escolha um valor para contribuir:</p><div class="quick-amounts" aria-label="Valores rápidos para doar">
+<button class="quick-amount" type="button" onclick="startDonationWithAmount(10)">R$ 10</button><button class="quick-amount" type="button" onclick="startDonationWithAmount(20)">R$ 20</button><button class="quick-amount" type="button" onclick="startDonationWithAmount(50)">R$ 50</button><button class="quick-amount" type="button" onclick="startDonationWithAmount(100)">R$ 100</button><button class="quick-amount" type="button" onclick="startDonationWithAmount(200)">R$ 200</button>
+</div></div>
+<div class="hero-actions"><button class="secondary-button" type="button" onclick="openDonation()">Escolher outro valor</button></div>
+<p class="payment-hint">O pagamento é gerado por PIX no checkout da campanha.</p>
+</div>
+<div class="media-column"><div class="media-frame"><video id="campaign-video" autoplay muted loop playsinline controls preload="metadata" poster="assets/logo-gestos-bondade.png" aria-label="Vídeo da campanha de arrecadação para o tratamento do Cauê"><source src="assets/campanha-caue.mp4" type="video/mp4">Seu navegador não consegue reproduzir este vídeo.</video><button id="video-sound-toggle" class="video-sound-button" type="button" aria-pressed="false" onclick="toggleCampaignSound()"><span aria-hidden="true">🔊</span><span id="video-sound-label">Ativar som</span></button></div><p class="media-caption">Assista ao vídeo da campanha do Cauê</p></div>
+</div></section>
+<section class="section section-soft"><div class="container">
+<div class="section-heading"><p class="eyebrow">Sobre a campanha</p><h2>Uma mobilização para apoiar o tratamento do Cauê</h2><p>O vídeo explica a urgência do tratamento e convida a comunidade a participar. A contribuição pode ser feita em qualquer um dos valores sugeridos ou em um valor personalizado.</p></div>
+<div class="story-grid"><article class="info-card"><h3>Por que estamos arrecadando?</h3><p>A campanha apresentada no vídeo busca apoio para que Cauê possa realizar o tratamento necessário. As doações confirmadas ajudam a aproximar a campanha da meta e ficam refletidas no total exibido nesta página.</p></article><article class="info-card cost-callout"><h3>Informação do vídeo</h3><strong>R$ 87.000</strong><p>É o custo do tratamento citado no vídeo.</p><p class="disclosure">A meta de arrecadação desta página está definida em R$ 80.000, conforme a orientação da campanha.</p></article></div>
+</div></section>
+<section class="section"><div class="container">
+<div class="section-heading"><p class="eyebrow">Como participar</p><h2>Doar é simples</h2><p>Escolha o valor que cabe no seu momento e conclua a contribuição pelo checkout PIX.</p></div>
+<div class="how-grid"><article class="how-card"><span class="how-number">1</span><h3>Escolha o valor</h3><p>Toque em R$ 10, R$ 20, R$ 50, R$ 100 ou R$ 200. Você também pode informar outro valor.</p></article><article class="how-card"><span class="how-number">2</span><h3>Preencha seus dados</h3><p>Informe os dados solicitados para gerar o pagamento da sua contribuição.</p></article><article class="how-card"><span class="how-number">3</span><h3>Conclua pelo PIX</h3><p>Use o código PIX gerado. O total da campanha é atualizado após a confirmação do pagamento.</p></article></div>
+</div></section>
+<section class="section section-soft"><div class="container">
+<div class="section-heading"><p class="eyebrow">Dúvidas</p><h2>Perguntas frequentes</h2></div>
+<div class="faq-list">
+<details class="faq-item"><summary>Qual é a meta desta página?</summary><p>A meta de arrecadação configurada é R$ 80.000. O vídeo informa o custo de R$ 87.000 para o tratamento; por isso, deixamos os dois valores explícitos.</p></details>
+<details class="faq-item"><summary>Como faço uma doação?</summary><p>Escolha um dos valores rápidos ou abra o formulário para informar outro valor. Depois, preencha os dados solicitados e gere o pagamento PIX.</p></details>
+<details class="faq-item"><summary>Quando minha contribuição aparece no total?</summary><p>As contribuições feitas pelo checkout entram no total depois da confirmação do pagamento. Valores pendentes não são somados.</p></details>
+<details class="faq-item"><summary>Posso doar outro valor?</summary><p>Sim. Use “Escolher outro valor” e digite a quantia desejada no formulário.</p></details>
+</div>
+</div></section>
+<section class="section"><div class="container final-cta"><h2>Todo gesto ajuda esta campanha a avançar.</h2><p>Escolha um valor e participe da mobilização da ONG Gestos de Bondade pelo tratamento do Cauê.</p><button class="primary-button" type="button" onclick="openDonation()">Contribuir agora <span aria-hidden="true">♥</span></button></div></section>
+</main>
+<footer class="container footer"><a class="footer-brand" href="#top"><img src="assets/logo-gestos-bondade.png" alt=""><span>Gestos de Bondade</span></a><p>Juntos, fazemos a diferença.</p><p>Campanha do Cauê · As contribuições confirmadas pelo checkout são somadas ao total arrecadado.</p></footer>
+<div class="mobile-donate-bar"><span>Ajude a campanha do Cauê</span><button class="primary-button" type="button" onclick="openDonation()">Doar agora</button></div>
+<div id="donation-modal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="donation-panel">
+<button class="modal-close" type="button" onclick="closeDonation()" aria-label="Fechar formulário">×</button>
+<h2 id="modal-title" class="modal-title">Ajude o Cauê</h2><p class="modal-subtitle">Escolha sua contribuição e gere o pagamento PIX.</p>
+<div class="modal-stats"><span id="modal-raised-value">R$ 9.130 arrecadados</span><span id="modal-progress-label">de R$ 80.000</span></div>
+<div class="progress-track" role="progressbar" aria-label="Progresso da campanha"><div id="modal-progress-fill" class="progress-fill" style="width:11%"></div></div><p class="campaign-note"><span id="modal-percentage">11%</span> da meta</p>
+<form id="donation-form">
+<label class="form-label">Valor da contribuição</label><div id="amount-grid" class="amount-grid">
+<button class="amount-option" type="button" data-value="10">R$ 10</button><button class="amount-option active" type="button" data-value="20">R$ 20</button><button class="amount-option" type="button" data-value="50">R$ 50</button><button class="amount-option" type="button" data-value="100">R$ 100</button><button class="amount-option" type="button" data-value="200">R$ 200</button><button class="amount-option" type="button" data-value="custom">Outro</button></div>
+<label class="form-label" for="custom-amount">Ou informe outro valor</label><div class="money-field"><span class="money-prefix">R$</span><input id="custom-amount" class="field" inputmode="decimal" placeholder="0,00"></div>
+<div class="form-row"><div><label class="form-label" for="cust-name">Nome</label><input id="cust-name" class="field" autocomplete="name" placeholder="Seu nome" required></div><div><label class="form-label" for="cust-email">E-mail (opcional)</label><input id="cust-email" type="email" class="field" autocomplete="email" placeholder="Se quiser informar"></div></div>
+<div class="form-row"><div><label class="form-label" for="cust-phone">Telefone</label><input id="cust-phone" type="tel" class="field" autocomplete="tel" inputmode="tel" maxlength="15" placeholder="(11) 99999-9999" required></div><div><label class="form-label" for="cust-document">CPF</label><input id="cust-document" class="field" autocomplete="off" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" required></div></div>
+<label class="checkbox-row" for="anonymous"><input id="anonymous" type="checkbox"><span>Exibir minha doação como anônima</span></label>
+<label class="form-label" for="support-message">Mensagem (opcional)</label><textarea id="support-message" class="field" rows="2" placeholder="Deixe uma mensagem de apoio"></textarea>
+<button id="pay-btn" class="primary-button pay-button" type="submit">Gerar PIX para doar</button><p class="trust-note">Seus dados são usados para gerar o pagamento da contribuição.</p>
+</form>
+<div id="pix-panel" class="pix-panel hidden"><div id="pix-qr-placeholder" class="qr-placeholder">O código PIX aparecerá aqui.</div><img id="pix-qr-image" class="qr-image hidden" alt="QR Code PIX"><p id="payment-thanks" class="feedback hidden">Obrigado! Sua doação foi confirmada.</p><div class="pix-copy-row"><input id="pix-code" class="field" readonly aria-label="Código PIX copia e cola"><button class="copy-button" type="button" onclick="copyPix()" aria-label="Copiar código PIX">⧉</button></div><p id="copy-feedback" class="feedback hidden">Código PIX copiado.</p></div>
+<p id="donation-error" class="feedback hidden" role="alert"></p>
+</div></div>
+<noscript>Ative o JavaScript para consultar a arrecadação e gerar o pagamento PIX.</noscript>
+<script>
+const CAMPAIGN_GOAL_AMOUNT=80000;
+const DEFAULT_STATS={raised:9130,goal:CAMPAIGN_GOAL_AMOUNT,donationCount:263};
+let selectedAmount=20;
+let paymentStatusTimer=null;
+let paymentStatusChecks=0;
+function formatCurrency(value){return Number(value||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0})}
+function parseMoney(value){return Number(String(value||'').replace(/[^\d,.-]/g,'').replace(/\./g,'').replace(',','.'))}
+function setText(id,value){const node=document.getElementById(id);if(node)node.textContent=value}
+function updateStatsUI(stats){
+ const raised=Number(stats.raised??DEFAULT_STATS.raised);
+ const goal=Number(stats.goal??CAMPAIGN_GOAL_AMOUNT);
+ const donors=Number(stats.donationCount??DEFAULT_STATS.donationCount);
+ const percentage=goal>0?Math.min(100,Math.round(raised/goal*100)):0;
+ setText('raised-value',formatCurrency(raised));setText('goal-value',formatCurrency(goal));setText('progress-label',percentage+'%');setText('donor-count-card',donors.toLocaleString('pt-BR'));
+ setText('modal-raised-value',formatCurrency(raised)+' arrecadados');setText('modal-progress-label','de '+formatCurrency(goal));setText('modal-percentage',percentage+'%');
+ const fill=document.getElementById('progress-fill');const modalFill=document.getElementById('modal-progress-fill');const bar=document.getElementById('main-progress');
+ if(fill)fill.style.width=percentage+'%';if(modalFill)modalFill.style.width=percentage+'%';if(bar)bar.setAttribute('aria-valuenow',String(percentage))
+}
+async function loadDonationStats(){try{const response=await fetch('/api/payments/stats');if(!response.ok)throw new Error('stats unavailable');updateStatsUI(await response.json())}catch(error){updateStatsUI(DEFAULT_STATS)}}
+function openDonation(){document.getElementById('donation-modal').classList.remove('hidden');document.body.classList.add('modal-open');setTimeout(()=>document.getElementById('cust-name').focus(),30)}
+function closeDonation(){document.getElementById('donation-modal').classList.add('hidden');document.body.classList.remove('modal-open');stopPaymentStatusPolling()}
+function setDonationAmount(amount){
+ if(amount==='custom'){document.getElementById('custom-amount').focus();document.querySelectorAll('.amount-option').forEach(button=>button.classList.remove('active'));document.querySelector('.amount-option[data-value="custom"]').classList.add('active');return}
+ selectedAmount=Number(amount);document.querySelectorAll('.amount-option[data-value]').forEach(button=>button.classList.toggle('active',Number(button.dataset.value)===selectedAmount));document.getElementById('custom-amount').value=''
+}
+function startDonationWithAmount(amount){setDonationAmount(amount);openDonation()}
+function getDonationAmount(){const custom=parseMoney(document.getElementById('custom-amount').value);return Number.isFinite(custom)&&custom>0?custom:selectedAmount}
+function getAdTrackingParams(){const params=new URLSearchParams(window.location.search);const pick=(...keys)=>keys.map(key=>params.get(key)).find(Boolean)||'';return{src:pick('src','fbclid','gclid','ttclid'),utm_source:pick('utm_source'),utm_medium:pick('utm_medium'),utm_campaign:pick('utm_campaign'),utm_term:pick('utm_term'),utm_content:pick('utm_content')}}
+function showDonationError(message){const error=document.getElementById('donation-error');error.textContent=message;error.classList.remove('hidden')}
+async function processDonation(event){
+ event.preventDefault();const button=document.getElementById('pay-btn');const errorBox=document.getElementById('donation-error');errorBox.classList.add('hidden');document.getElementById('payment-thanks').classList.add('hidden');
+ const amount=getDonationAmount();const anonymous=document.getElementById('anonymous').checked;const name=anonymous?'Doador anônimo':document.getElementById('cust-name').value.trim();const email=document.getElementById('cust-email').value.trim();const phone=document.getElementById('cust-phone').value.trim();const customerDocument=document.getElementById('cust-document').value.trim();const message=document.getElementById('support-message').value.trim();
+ if(!Number.isFinite(amount)||amount<=0){showDonationError('Informe um valor válido para doar.');return}if(!name||!phone||!customerDocument){showDonationError('Preencha nome, telefone e CPF ou CNPJ.');return}
+ if(email&&!/^\S+@\S+\.\S+$/.test(email)){showDonationError('Confira o formato do e-mail ou deixe o campo vazio.');return}
+ button.disabled=true;button.textContent='Gerando PIX...';stopPaymentStatusPolling();
+ try{
+  const response=await fetch('/api/payments/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:[{id:1,title:'Doação para o tratamento do Cauê',price:amount,qty:1,message:message}],customer:{name:name,document:customerDocument,phone_number:phone,email:email},delivery:{cep:'00000-000',address:'Doação online',number:'0',city:'Online',complement:message},tracking:getAdTrackingParams()})});
+  const data=await response.json();if(!response.ok)throw new Error(data.error||'Não foi possível gerar o PIX.');const pixCode=data.pix_code||data.pix_qr_code||data.pix?.pix_qr_code;if(!pixCode)throw new Error('A IronPay não retornou o código PIX copia e cola.');
+  document.getElementById('pix-code').value=pixCode;renderPixQr(data.pix_base64||data.pix_url,pixCode);document.getElementById('pix-panel').classList.remove('hidden');if(data.stats)updateStatsUI(data.stats);startPaymentStatusPolling(data.transaction_hash||data.transactionHash||data.raw?.transaction_hash||data.raw?.hash);document.getElementById('pix-panel').scrollIntoView({behavior:'smooth',block:'start'})
+ }catch(error){showDonationError('Não foi possível gerar o PIX: '+(error.message||'tente novamente.'))}finally{button.disabled=false;button.textContent='Gerar PIX para doar'}
+}
+function renderPixQr(qrValue,pixCode){const image=document.getElementById('pix-qr-image');const placeholder=document.getElementById('pix-qr-placeholder');let usedFallback=false;const quickChartUrl='https://quickchart.io/qr?size=320&margin=2&text='+encodeURIComponent(pixCode);const showFallback=()=>{if(!usedFallback){usedFallback=true;image.src=quickChartUrl;return}image.classList.add('hidden');placeholder.textContent='Não foi possível carregar o QR Code. Use o PIX copia e cola abaixo.';placeholder.classList.remove('hidden')};image.onerror=showFallback;placeholder.textContent='Carregando QR Code…';placeholder.classList.remove('hidden');image.classList.remove('hidden');if(!qrValue){image.src=quickChartUrl;usedFallback=true;return}image.src=qrValue.startsWith('data:image')||/^https?:\/\//i.test(qrValue)?qrValue:'data:image/png;base64,'+qrValue}
+function formatCpfInput(input){const digits=input.value.replace(/\D/g,'').slice(0,11);input.value=digits.replace(/^(\d{3})(\d)/,'$1.$2').replace(/^(\d{3}\.\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2')}
+function formatPhoneInput(input){const digits=input.value.replace(/\D/g,'').slice(0,11);if(!digits){input.value='';return}if(digits.length<=2){input.value='('+digits;return}const area=digits.slice(0,2);const local=digits.slice(2);if(local.length<=4){input.value='('+area+') '+local;return}input.value=digits.length<=10?'('+area+') '+local.slice(0,-4)+'-'+local.slice(-4):'('+area+') '+local.slice(0,5)+'-'+local.slice(5)}
+function toggleCampaignSound(){const video=document.getElementById('campaign-video');const button=document.getElementById('video-sound-toggle');const label=document.getElementById('video-sound-label');video.muted=!video.muted;button.setAttribute('aria-pressed',String(!video.muted));button.classList.toggle('is-active',!video.muted);label.textContent=video.muted?'Ativar som':'Som ativado';video.play().catch(()=>{})}
+function stopPaymentStatusPolling(){if(paymentStatusTimer)clearInterval(paymentStatusTimer);paymentStatusTimer=null;paymentStatusChecks=0}
+async function checkPaymentStatus(transactionHash){if(!transactionHash)return;try{const response=await fetch('/api/payments/status/'+encodeURIComponent(transactionHash));if(!response.ok)return;const data=await response.json();if(data.isPaid||data.status==='paid'){stopPaymentStatusPolling();document.getElementById('payment-thanks').classList.remove('hidden');await loadDonationStats()}}catch(error){console.warn('Não foi possível consultar o status do PIX.',error)}}
+function startPaymentStatusPolling(transactionHash){stopPaymentStatusPolling();if(!transactionHash)return;checkPaymentStatus(transactionHash);paymentStatusTimer=setInterval(()=>{paymentStatusChecks++;if(paymentStatusChecks>150){stopPaymentStatusPolling();return}checkPaymentStatus(transactionHash)},4000)}
+async function copyPix(){const input=document.getElementById('pix-code');try{await navigator.clipboard.writeText(input.value)}catch(error){input.select();document.execCommand('copy')}const feedback=document.getElementById('copy-feedback');feedback.classList.remove('hidden');setTimeout(()=>feedback.classList.add('hidden'),2400)}
+document.querySelectorAll('.amount-option').forEach(button=>button.addEventListener('click',()=>setDonationAmount(button.dataset.value==='custom'?'custom':Number(button.dataset.value))));
+document.getElementById('custom-amount').addEventListener('input',()=>document.querySelectorAll('.amount-option').forEach(button=>button.classList.remove('active')));
+document.getElementById('cust-document').addEventListener('input',event=>formatCpfInput(event.currentTarget));
+document.getElementById('cust-phone').addEventListener('input',event=>formatPhoneInput(event.currentTarget));
+document.getElementById('donation-form').addEventListener('submit',processDonation);
+document.getElementById('donation-modal').addEventListener('click',event=>{if(event.target.id==='donation-modal')closeDonation()});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!document.getElementById('donation-modal').classList.contains('hidden'))closeDonation()});
+const campaignVideo=document.getElementById('campaign-video');campaignVideo.muted=true;campaignVideo.play().catch(()=>{});
+loadDonationStats();
+</script>
 </body>
 </html>

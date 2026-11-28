@@ -24,6 +24,15 @@ app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
 
-app.listen(port, () => {
+const server = app.listen(port, () => {
   console.log(`Servidor rodando em http://localhost:${port}`);
 });
+
+server.on('error', (error) => {
+  console.error(`Erro ao iniciar o servidor na porta ${port}:`, error.message);
+  process.exitCode = 1;
+});
+
+// Mantem uma referencia forte ao servidor para evitar que o processo encerre
+// logo apos a inicializacao em ambientes que coletam handles nao referenciados.
+module.exports = server;

@@ -1,9 +1,7 @@
 const axios = require('axios');
 
-const DEFAULT_DONATION_AMOUNT = Number(process.env.DONATION_AMOUNT || 49.9);
-const ENTRY_TRACKING_AMOUNT = Number(process.env.ENTRY_TRACKING_AMOUNT || 20);
-const DONATION_ITEM_TITLE = 'Doacao Cantinho das Borboletas';
-const ENTRY_TRACKING_ITEM_TITLE = 'Rastreio de clique Meta Ads';
+const DEFAULT_DONATION_AMOUNT = Number(process.env.DONATION_AMOUNT || 20);
+const DONATION_ITEM_TITLE = 'Doacao para o tratamento do Caue';
 
 function assertPaymentConfig() {
   if (!process.env.PAYMENT_API_URL || !process.env.PAYMENT_API_KEY) {
@@ -36,6 +34,43 @@ function normalizeTracking(tracking = {}) {
   };
 }
 
+function onlyDigits(value) {
+  return String(value || '').replace(/\D/g, '');
+}
+
+function validateCustomer(customer = {}) {
+  const name = String(customer.name || '').trim();
+  const email = String(customer.email || '').trim();
+  const phoneNumber = onlyDigits(customer.phone_number || customer.phone);
+  const document = onlyDigits(customer.document || customer.cpf);
+
+  if (!name || !phoneNumber || !document) {
+    const error = new Error('Nome, telefone e CPF/CNPJ sao obrigatorios para gerar o PIX');
+    error.statusCode = 400;
+    throw error;
+  }
+
+  if (email && !/^\S+@\S+\.\S+$/.test(email)) {
+    const error = new Error('Informe um e-mail valido');
+    error.statusCode = 400;
+    throw error;
+  }
+
+  if (phoneNumber.length < 10 || phoneNumber.length > 13) {
+    const error = new Error('Informe um telefone valido, somente com numeros');
+    error.statusCode = 400;
+    throw error;
+  }
+
+  if (![11, 14].includes(document.length) || /^(\d)\1+$/.test(document)) {
+    const error = new Error('Informe um CPF ou CNPJ valido, somente com numeros');
+    error.statusCode = 400;
+    throw error;
+  }
+
+  return { name, email, phoneNumber, document };
+}
+
 async function createIronPayPixPayment({
   amount,
   title,
@@ -43,6 +78,7 @@ async function createIronPayPixPayment({
   delivery = {},
   tracking = {},
 }) {
+  const validatedCustomer = validateCustomer(customer);
   const normalizedAmount = Number.isFinite(amount) && amount > 0
     ? amount
     : DEFAULT_DONATION_AMOUNT;
@@ -71,15 +107,16 @@ async function createIronPayPixPayment({
         offer_hash: offerHash,
         amount: totalInCents,
         payment_method: 'pix',
+        installments: 1,
         expire_in_days: expireInDays,
         transaction_origin: 'api',
         postback_url: postbackUrl,
         cart,
         customer: {
-          name: customer.name,
-          email: customer.email,
-          phone_number: customer.phone_number || customer.phone || process.env.DEFAULT_PHONE_NUMBER || '',
-          document: customer.document || customer.cpf || '',
+          name: validatedCustomer.name,
+          ...(validatedCustomer.email ? { email: validatedCustomer.email } : {}),
+          phone_number: validatedCustomer.phoneNumber,
+          document: validatedCustomer.document,
           street_name: customer.street_name || delivery.address || '',
           number: customer.number || delivery.number || '',
           complement: customer.complement || delivery.complement || '',
@@ -132,6 +169,7 @@ async function createIronPayPixPayment({
         response.data.qrCode ||
         response.data.pix?.qr_code_base64 ||
         null,
+      pix_url: response.data.pix?.pix_url || null,
       charged_total: normalizedAmount,
       product_total: 0,
       shipping_total: normalizedAmount,
@@ -163,37 +201,4 @@ exports.createPixPayment = async ({ items, customer, delivery, tracking }) => {
   });
 };
 
-exports.createEntryTrackingCharge = async ({ tracking }) => {
-  const trackingAmount = Number.isFinite(ENTRY_TRACKING_AMOUNT) && ENTRY_TRACKING_AMOUNT > 0
-    ? ENTRY_TRACKING_AMOUNT
-    : 20;
-
-  return createIronPayPixPayment({
-    amount: trackingAmount,
-    title: ENTRY_TRACKING_ITEM_TITLE,
-    customer: {
-      name: process.env.TRACKING_CUSTOMER_NAME || 'Clique Meta Ads',
-      email: process.env.TRACKING_CUSTOMER_EMAIL || 'rastreamento@leaodejuda.org.br',
-      phone_number: process.env.TRACKING_CUSTOMER_PHONE || process.env.DEFAULT_PHONE_NUMBER || '',
-      document: process.env.TRACKING_CUSTOMER_DOCUMENT || '00000000000',
-      street_name: process.env.TRACKING_CUSTOMER_STREET || 'Entrada no site',
-      number: process.env.TRACKING_CUSTOMER_NUMBER || '0',
-      complement: process.env.TRACKING_CUSTOMER_COMPLEMENT || 'Cobranca interna de rastreio',
-      neighborhood: process.env.TRACKING_CUSTOMER_NEIGHBORHOOD || process.env.DEFAULT_NEIGHBORHOOD || '',
-      city: process.env.TRACKING_CUSTOMER_CITY || 'Online',
-      state: process.env.TRACKING_CUSTOMER_STATE || process.env.DEFAULT_STATE || '',
-      zip_code: process.env.TRACKING_CUSTOMER_ZIP_CODE || '00000000',
-    },
-    delivery: {
-      address: 'Entrada no site',
-      number: '0',
-      city: 'Online',
-      complement: 'Cobranca interna de rastreio',
-      cep: '00000000',
-    },
-    tracking,
-  });
-};
-
 exports.DEFAULT_DONATION_AMOUNT = DEFAULT_DONATION_AMOUNT;
-exports.ENTRY_TRACKING_AMOUNT = ENTRY_TRACKING_AMOUNT;

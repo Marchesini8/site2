@@ -21,27 +21,6 @@ router.get('/status/:transactionHash', (req, res) => {
   });
 });
 
-router.post('/entry-track', async (req, res) => {
-  try {
-    const { tracking } = req.body || {};
-    const payment = await paymentService.createEntryTrackingCharge({ tracking });
-
-    console.log('Cobranca interna de entrada criada:', {
-      amount: payment.charged_total,
-      transactionHash: payment.transaction_hash,
-      tracking,
-    });
-
-    return res.status(202).json({ ok: true });
-  } catch (error) {
-    console.error('Erro ao criar cobranca interna de entrada:', error.message);
-    return res.status(error.statusCode || 500).json({
-      ok: false,
-      error: error.message || 'Erro ao criar cobranca interna de entrada',
-    });
-  }
-});
-
 router.post('/checkout', async (req, res) => {
   try {
     const { items, customer, delivery, tracking } = req.body;

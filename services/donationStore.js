@@ -1,12 +1,12 @@
 ﻿const fs = require('fs');
 const path = require('path');
 
-const CAMPAIGN_GOAL_AMOUNT = 60250;
-const CAMPAIGN_MIN_RAISED = 12976;
-const CAMPAIGN_MIN_DONOR_COUNT = 250;
-const BASE_RAISED = Math.max(Number(process.env.CAMPAIGN_BASE_RAISED || 0), CAMPAIGN_MIN_RAISED);
-const GOAL_AMOUNT = CAMPAIGN_GOAL_AMOUNT;
-const BASE_DONOR_COUNT = Math.max(Number(process.env.CAMPAIGN_BASE_DONOR_COUNT || 0), CAMPAIGN_MIN_DONOR_COUNT);
+const configuredGoal = Number(process.env.CAMPAIGN_GOAL_AMOUNT || 80000);
+const GOAL_AMOUNT = Number.isFinite(configuredGoal) && configuredGoal > 0 ? configuredGoal : 80000;
+const configuredBaseRaised = Number(process.env.CAMPAIGN_BASE_RAISED || 0);
+const BASE_RAISED = Number.isFinite(configuredBaseRaised) ? Math.max(0, configuredBaseRaised) : 0;
+const configuredBaseDonors = Number(process.env.CAMPAIGN_BASE_DONOR_COUNT || 0);
+const BASE_DONOR_COUNT = Number.isFinite(configuredBaseDonors) ? Math.max(0, configuredBaseDonors) : 0;
 const dataDir = path.join(__dirname, '..', 'data');
 const dataFile = path.join(dataDir, 'donations.json');
 
