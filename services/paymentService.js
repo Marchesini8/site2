@@ -1,7 +1,7 @@
 const axios = require('axios');
 
 const DEFAULT_DONATION_AMOUNT = Number(process.env.DONATION_AMOUNT || 20);
-const DONATION_ITEM_TITLE = 'Doacao para o tratamento do Caue';
+const DONATION_ITEM_TITLE = 'Doacao para o tratamento do Lucas';
 
 function assertPaymentConfig() {
   if (!process.env.PAYMENT_API_URL || !process.env.PAYMENT_API_KEY) {
