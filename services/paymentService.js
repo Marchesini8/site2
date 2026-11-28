@@ -122,6 +122,8 @@ async function createIronPayPixPayment({
   const offerHash = process.env.IRONPAY_OFFER_HASH;
   const postbackUrl = process.env.IRONPAY_POSTBACK_URL;
   const expireInDays = Number(process.env.IRONPAY_EXPIRE_IN_DAYS || 1);
+  assertPaymentConfig();
+  const productHash = await resolveProductHashForOffer(offerHash);
   const cart = [{
     product_hash: productHash,
     title,
@@ -131,9 +133,6 @@ async function createIronPayPixPayment({
     operation_type: 1,
     tangible: false,
   }];
-
-  assertPaymentConfig();
-  const productHash = await resolveProductHashForOffer(offerHash);
 
   try {
     const response = await axios.post(
