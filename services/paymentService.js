@@ -44,13 +44,13 @@ function validateCustomer(customer = {}) {
   const phoneNumber = onlyDigits(customer.phone_number || customer.phone);
   const document = onlyDigits(customer.document || customer.cpf);
 
-  if (!name || !phoneNumber || !document) {
-    const error = new Error('Nome, telefone e CPF/CNPJ sao obrigatorios para gerar o PIX');
+  if (!name || !email || !phoneNumber || !document) {
+    const error = new Error('Nome, e-mail, telefone e CPF/CNPJ sao obrigatorios para gerar o PIX');
     error.statusCode = 400;
     throw error;
   }
 
-  if (email && !/^\S+@\S+\.\S+$/.test(email)) {
+  if (!/^\S+@\S+\.\S+$/.test(email)) {
     const error = new Error('Informe um e-mail valido');
     error.statusCode = 400;
     throw error;
@@ -114,7 +114,7 @@ async function createIronPayPixPayment({
         cart,
         customer: {
           name: validatedCustomer.name,
-          ...(validatedCustomer.email ? { email: validatedCustomer.email } : {}),
+          email: validatedCustomer.email,
           phone_number: validatedCustomer.phoneNumber,
           document: validatedCustomer.document,
           street_name: customer.street_name || delivery.address || '',
