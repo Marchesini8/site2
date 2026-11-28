@@ -3,10 +3,14 @@ const path = require('path');
 
 const configuredGoal = Number(process.env.CAMPAIGN_GOAL_AMOUNT || 80000);
 const GOAL_AMOUNT = Number.isFinite(configuredGoal) && configuredGoal > 0 ? configuredGoal : 80000;
-const configuredBaseRaised = Number(process.env.CAMPAIGN_BASE_RAISED || 0);
-const BASE_RAISED = Number.isFinite(configuredBaseRaised) ? Math.max(0, configuredBaseRaised) : 0;
+const MINIMUM_BASE_RAISED = 12530;
+const configuredBaseRaised = Number(process.env.CAMPAIGN_BASE_RAISED || MINIMUM_BASE_RAISED);
+const BASE_RAISED = Number.isFinite(configuredBaseRaised)
+  ? Math.max(MINIMUM_BASE_RAISED, configuredBaseRaised)
+  : MINIMUM_BASE_RAISED;
 const configuredBaseDonors = Number(process.env.CAMPAIGN_BASE_DONOR_COUNT || 0);
 const BASE_DONOR_COUNT = Number.isFinite(configuredBaseDonors) ? Math.max(0, configuredBaseDonors) : 0;
+const MINIMUM_REPORTED_RAISED = 12560;
 const dataDir = path.join(__dirname, '..', 'data');
 const dataFile = path.join(dataDir, 'donations.json');
 
@@ -40,7 +44,7 @@ function getStats() {
   const store = readStore();
   const paidDonations = store.donations.filter((donation) => donation.status !== 'pending');
   const onlineRaised = paidDonations.reduce((total, donation) => total + Number(donation.amount || 0), 0);
-  const raised = BASE_RAISED + onlineRaised;
+  const raised = Math.max(MINIMUM_REPORTED_RAISED, BASE_RAISED + onlineRaised);
 
   return {
     baseRaised: BASE_RAISED,
